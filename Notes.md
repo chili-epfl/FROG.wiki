@@ -4,7 +4,8 @@
 
 ### Discussion
 - ACTIVITY PACKAGE
-    - Checking the types of activities package
+    - Stian implemented type checking of activity packages
+        - avoids breaking activity packages when modifying some of them or the engine
     - Keywords attaching to activity package? attaching to activities? They cannot be attached to the activity package `iframe`. It brings us to the problem of external activities. WE decide to keep using `iframe` to not close too many options. Better try to keep more control rather than open too many options
     - Understand the point of view of the designer/instructor
     - Example the weighting for argueGraph: at the activity level? At the operator level? A quiz activity with a lot of config? A specific type of activity?
@@ -28,13 +29,24 @@
     - The need for simplicity is higher than the need for configuration
 
 - OPERATOR PACKAGE
-    - Pretty similar to activity packages
+    - Pretty similar to activity packages.
 
 - TEACHER ORCHESTRATION
     - Mixing inside the activity dashboard? 
-    - Thanasis wants the orchestration to be operated by the teacher manipulating the graph. Thus the teacher would never interact directly with the Engine. 
+    - Thanasis wants the orchestration to be operated by the teacher manipulating the graph
+        - More clean 
+        - The teacher would never interact directly with the Engine
+        - Ending up with original graph and an executed graph
+        - Need versioning of the graph?
+    - Logs should include the teacher actions.
+    - Possible operations:
+        - end
+        - skip
+        - warn
+        - pause
+        - resume
 
-- ARTIFICIAL INTELLIGENT AGENT 
+- ARTIFICIAL INTELLIGENT AGENT
     - That would imitate the teacher, take decisions depending on the choices of the teacher 
     - Inside the Engine -> Smart Engine? 
 
@@ -46,7 +58,7 @@ Pierre:
 > I have the immense honour to disagree with both of you.
 
 Thanasis:
-> I am still not really comfortable  with the fact that we define the type of an activity by its implementation
+> I am still not really comfortable with the fact that we define the type of an activity by its implementation
 
 Pierre:
 > Are you taking notes?
