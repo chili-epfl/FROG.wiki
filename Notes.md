@@ -65,5 +65,5 @@ Pierre:
 > Are you taking notes?
 
 Pierre:
-> Macro micro macro mezo nano picto mezo
+> Macro micro macro meso nano picto meso
 
