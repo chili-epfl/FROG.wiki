@@ -51,6 +51,24 @@
     - That would imitate the teacher, take decisions depending on the choices of the teacher 
     - Inside the Engine -> Smart Engine? 
 
+### Open questions
+
+- DATA CONSISTENCY
+    - How does operator handle lack of data, termination send by teacher?
+
+- LIFETIME OF ACTIVITIES
+    - example: 15 minutes activity over a period of a week
+    - How do we handle it theoretically and in the implementation? 
+
+- CONCURRENT ACTIVITIES 
+    - example: forum in MOOCs
+    - complete freedom? if yes, no need of OG. Freedom with constraints?
+    - A should be done before B? 
+
+- PREREQUISISTS 
+    - weights to describe the importance of the sequencing of activities 
+        - weights set by teacher? intelligent engine? 
+
 ### Quotes
 Pierre:
 > Could we have a human readable description of the architecture ?
