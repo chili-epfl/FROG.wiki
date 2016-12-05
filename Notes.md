@@ -38,6 +38,7 @@
         - The teacher would never interact directly with the Engine
         - Ending up with original graph and an executed graph
         - Need versioning of the graph?
+        - Small changes not considered as changes? -> Micro regulations 
     - Logs should include the teacher actions.
     - Possible operations:
         - end
@@ -63,5 +64,6 @@ Thanasis:
 Pierre:
 > Are you taking notes?
 
-
+Pierre:
+> Macro micro macro mezo nano picto mezo
 
