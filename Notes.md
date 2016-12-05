@@ -18,15 +18,25 @@
     - Currently, the `logger`, can collect whatever can be collected easily, where student click, what they type. 
     - Experience API (XAPI) for traces of online users. Very popular
 
-- DASHBOARD
+- DASHBOARD (-> renaming Orchestration tool)
+    - It is supposed to help the teacher decide to take action on the course or not
     - Changing look and feel from an activity to an other? 
-    - Making dashboard more uniform? Default dashboard for word clouds, media playing, students status (active/inactive)
-    - Moving dashboard out of activity packages?
-    - Plugin/Play approach with specific components
+    - Making dashboard more uniform? Moving dashboard out of activity packages?
+        - Default dashboard for word clouds, media playing with progress bar, students status (active/inactive)
+        - Plugin/Play approach with specific components
     - Visualising the graph: students moving, data moving, . . .
+    - The need for simplicity is higher than the need for configuration
 
 - OPERATOR PACKAGE
     - Pretty similar to activity packages
+
+- TEACHER ORCHESTRATION
+    - Mixing inside the activity dashboard? 
+    - Thanasis wants the orchestration to be operated by the teacher manipulating the graph. Thus the teacher would never interact directly with the Engine. 
+
+- ARTIFICIAL INTELLIGENT AGENT 
+    - That would imitate the teacher, take decisions depending on the choices of the teacher 
+    - Inside the Engine -> Smart Engine? 
 
 ### Quotes
 Pierre:
@@ -34,9 +44,6 @@ Pierre:
 
 Pierre:
 > I have the immense honour to disagree with both of you.
-
-Pierre:
-> I am in favour of quality over quantity.
 
 Thanasis:
 > I am still not really comfortable  with the fact that we define the type of an activity by its implementation
