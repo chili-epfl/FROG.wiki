@@ -29,6 +29,8 @@ Other examples of product units could be a simple structure representing a form,
 ### Specifying product unit shapes/types
 We will introduce a way for operators and activities to specify the exact shape of the data that they can accept, and the data that they produce. The graph editor will verify that the dataflow is valid, ie. that all downstream activities are able to accept the data produced by upstream activities/operators. If you need to connect two nodes which produce incompatible data structures, you need to introduce an operator in the middle, which transforms the source data format into something legible by the target.
 
+Product structures contain a payload consisting of data (product unit) and an optional config object (see below) per mapping. 
+
 ## Products mapped to social groupings
 A product is a set of product units mapped to a social structure. There are three possibilities:
 
@@ -37,37 +39,46 @@ A product can be mapped to the attributes of a single grouping, for example, giv
 
 ```js
 { structure: { grouped: 'role' },
-  data: {
+  payload: {
     chef: {
-      xx: {
-        id: 'xx',
-        title: 'Recycling flowers',
-        content: 'We can make jam out of old flowers',
-        score: 0
+      data: {
+        xx: {
+          id: 'xx',
+          title: 'Recycling flowers',
+          content: 'We can make jam out of old flowers',
+          score: 0
+        }
       },
-      yy: {
-        id: 'yy',
-        title: 'Recycling bicycles',
-        content: 'Recycling bicycles is a good idea',
-        score: 2
+      data: {
+        yy: {
+          id: 'yy',
+          title: 'Recycling bicycles',
+          content: 'Recycling bicycles is a good idea',
+          score: 2
+        }
       }
     },
     waiter: {
-      zz: {
-        id: 'zz',
-        title: 'Uber for rollerskates',
-        content: 'Make it easier for people to get around',
-        score: 4
+      data: {
+        zz: {
+          id: 'zz',
+          title: 'Uber for rollerskates',
+          content: 'Make it easier for people to get around',
+          score: 4
+        }
       },
       yy: {
-        id: 'rr',
-        title: 'StackExchange for beekeeping',
-        content: 'A sweet project to spread honey',
-        score: 2
+        data: {
+          id: 'rr',
+          title: 'StackExchange for beekeeping',
+          content: 'A sweet project to spread honey',
+          score: 2
+        }
       }
     }
   }
 };
+
 ```
 
 ### Product mapped to individual students
@@ -75,10 +86,10 @@ A product structure might specify a specific product per student:
 
 ```js
 { structure: 'individual',
-  data: {
-    aa: { string: 'Your instructions are to paint a waterballon green' },
-    bb: { string: 'Your instructions are to eat a watermelon quickly' },
-    cc: { string: 'You need to find Waldo in the forest' }
+  payload: {
+    aa: { data: { string: 'Your instructions are to paint a waterballon green' } },
+    bb: { data: { string: 'Your instructions are to eat a watermelon quickly' } },
+    cc: { data: { string: 'You need to find Waldo in the forest' } }
   }
 };
 ```
@@ -88,11 +99,13 @@ This is how to specify that a single product applies to the whole class
 
 ```js
 { structure: 'class',
-  data: {
-    location: 'Lausanne',
-    weather: '20C',
-    altitude: 500,
-    mayor: 'Grégoire Junod'
+  payload: {
+    data: {
+      location: 'Lausanne',
+      weather: '20C',
+      altitude: 500,
+      mayor: 'Grégoire Junod'
+    }
   }
 };
 ```
@@ -105,6 +118,38 @@ FROG has three [[planes]], Plane 1 for individual activities, Plane 2 for team-b
   - can be received by a team-based activity, in which case one of the groupings must correspond to the grouping of the activity (this is enforced by the Graph Editor) 
   - can be received by a Plane 1 activity, in which case all the students who match a certain grouping criteria will receive the corresponding product unit
 - only individual activities can receive products mapped to individual students
+
+## Config data
+The examples above all have a payload consisting of data elements with mappings. Each activity also has a global config object, which is the result of the designer configuring the activity in the graph editor. This config object is merged with the config payload of products, before being sent to activities. 
+
+You could have a product which only modifies config, or one that contains both config and data payloads. For example, if we wanted two different groups to watch different videos, we would configure a video activity in the graph editor:
+
+```js
+{ url: 'https://youtube.com/vadsda',
+  autoPlay: no,
+  speed: '1x'
+};
+```
+
+An operator could then produce the following output: 
+
+```js
+{ structure: { grouped: 'role' },
+  payload: {
+    chef: { config: { url: 'https://youtube.com/crazychef' } },
+    waiter: { config: { url: 'https://youtube.com/servingnicely' } }
+  }
+};
+```
+
+Merging this with the config above, would result in the activity instance for chefs receiving the following product as input:
+
+```js
+{ config: { url: 'https://youtube.com/crazychef' },
+  autoPlay: no,
+  speed: '1x'
+};
+```
 
 ## Data flow
 
