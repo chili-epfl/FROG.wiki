@@ -44,7 +44,7 @@ The two functions `focusStudent` and `focusRole` are inverse.
 ## Data flow
 A [[social operator]] returns a single groupingFocused structure. The grouping keys produced shall be fixed at configuration time, so that the graph editor can ensure that the social structure matches what is required later in the data flow. If an operator or activity receives more than one social structure from more than one incoming operator, the social structures will be merged. The two social structures are not allowed to have overlapping grouping keys, and this will be enforced by the graph editor. 
 
-Operators and activities receive a single groupingFocused social structure as part of their [[object]s. 
+Operators and activities receive a single groupingFocused social structure as part of their [[object]]s. 
 
 ## Primary grouping
 Each activity on [[Plane 2]] requires a primary grouping. This grouping key must be present in the incoming social structure, which is enforced by the graph designer. The reactive data structure is specific to the students that share the same attribute of that primary grouping. For example, given the social structure above, if an activity had `role` as primary grouping, `aa` would be alone, whereas `bb` and `cc` would share a reactive data structure. Activities receive the other attributes for the members of its primary grouping, which can be used to customize the interaction based on roles (for example, someone could be designated author, and have write access, while all others have read access only). 
