@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 Each student has a unique ID, and in the social structure, is always referred to through the ID. The social structure can be expressed in two ways, containing exactly the same information, studentFocused and groupingFocused.
 
 # studentFocused
