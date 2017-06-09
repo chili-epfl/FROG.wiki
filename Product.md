@@ -38,7 +38,7 @@ A product is a set of product units mapped to a social structure. There are thre
 A product can be mapped to the attributes of a single grouping, for example, given the social structure described in [[social structure]]: 
 
 ```js
-{ structure: { grouped: 'role' },
+  structure: { grouped: 'role' },
   payload: {
     chef: {
       data: {
@@ -47,9 +47,7 @@ A product can be mapped to the attributes of a single grouping, for example, giv
           title: 'Recycling flowers',
           content: 'We can make jam out of old flowers',
           score: 0
-        }
-      },
-      data: {
+        },
         yy: {
           id: 'yy',
           title: 'Recycling bicycles',
@@ -65,10 +63,8 @@ A product can be mapped to the attributes of a single grouping, for example, giv
           title: 'Uber for rollerskates',
           content: 'Make it easier for people to get around',
           score: 4
-        }
-      },
-      yy: {
-        data: {
+        },
+        yy: {
           id: 'rr',
           title: 'StackExchange for beekeeping',
           content: 'A sweet project to spread honey',
@@ -78,7 +74,6 @@ A product can be mapped to the attributes of a single grouping, for example, giv
     }
   }
 };
-
 ```
 
 ### Product mapped to individual students
