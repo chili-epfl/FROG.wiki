@@ -81,6 +81,7 @@ A product structure might specify a specific product per student:
     cc: { string: 'You need to find Waldo in the forest' }
   }
 };
+```
 
 ### A single product for all students
 This is how to specify that a single product applies to the whole class
@@ -96,5 +97,12 @@ This is how to specify that a single product applies to the whole class
 };
 ```
 
-## Mapping to planes
-FROG has three [planes], Plane 1 for individual activities, Plane 2 for team-based activities and Plane 3 for whole class activities. 
+## Mapping to planes (activities)
+FROG has three [[planes]], Plane 1 for individual activities, Plane 2 for team-based activities and Plane 3 for whole class activities. The incoming product to an activity must be at the same or higher level of granularity, for example:
+
+- all activities can receive a 'whole class' data structure
+- a grouping-mapped product 
+  - can be received by a team-based activity, in which case the grouping must correspond to the grouping of the activity (this is enforced by the Graph Editor) 
+  - can be received by a Plane 1 activity, in which case all the students who match a certain grouping criteria will receive the corresponding product unit
+- only individual activities can receive products mapped to individual students
+
