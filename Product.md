@@ -29,3 +29,16 @@ Other examples of product units could be a simple structure representing a form,
 ### Specifying product units
 We will introduce a way for operators and activities to specify the exact shape of the data that they can accept, and the data that they produce. The graph editor will verify that the dataflow is valid, ie. that all downstream activities are able to accept the data produced by upstream activities/operators. If you need to connect two nodes which produce incompatible data structures, you need to introduce an operator in the middle, which transforms the source data format into something legible by the target.
 
+## Products mapped to social groupings
+A product is a set of product units mapped to a social structure. There are three possibilities:
+
+### Product mapped to a grouping
+A product can be mapped to the attributes of a single grouping, for example, given the social structure described in [[social structure]]: 
+
+```js
+
+
+
+
+, and in the case of an activity, its object needs to have the same grouping as the object, or the meta-grouping 'all'. 
+
