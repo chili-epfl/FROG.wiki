@@ -5,7 +5,7 @@ FROG is based on the flow of student-generated data, and data retrieved from out
 ## Product units
 A product unit is a single product, whose structure depends entirely on the needs of the activities producing and consuming them. An example of a product unit from a brainstorming activity could be:
 
-```json
+```js
 { aa:
    { id: 'aa',
      title: 'Recycling flowers',
