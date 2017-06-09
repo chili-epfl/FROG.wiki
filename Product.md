@@ -178,3 +178,7 @@ The structure of the object received by an activity instance:
 Each activity instance receives only the product unit relevant to its grouping and granularity, as well as the socialStructure of the members of the activity instance, with the primary grouping key removed. 
 
 The output product of each activity is taken from its reactive data structure. The activity can optionally provide an `exportData` function, which takes the reactive data object, and returns the product unit. All the product units from the activity instances are collected, and aggregated into a mapped product.
+
+## Helper functions
+
+We should specify some helper functions that make it easier to work with products, for example something to map over a list that's implemented as a keyed object (as the first example), one to merge two products of the same type, etc. 
