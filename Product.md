@@ -163,7 +163,7 @@ The product is one or more fully mapped products, as seen above. It is only an a
 Only a product operator can produce product output, which must be a single fully mapped product structure, as described above. 
 
 ### Activities
-An activities has access to an arbitrarily complex reactive data structure, which is scoped to its grouping, resulting in a number of separate instances of the same activity (a single instance for class-based activities, one instance per grouping attribute for a team-based activity, and one instance per student for an individual activity). 
+Each activity has access to an arbitrarily complex reactive data structure, which is scoped to its grouping, resulting in a number of separate instances of the same activity (a single instance for class-based activities, one instance per grouping attribute for a team-based activity, and one instance per student for an individual activity). 
 
 When an activity is instantiated (when the teacher chooses 'next activity', and the activity is about to become activated), an optional `activity.mergeFunction` is called once for each instance, and takes two arguments, an instance-specific object, and a dataFn which can manipulate that instance's reactive data structure. 
 
@@ -177,4 +177,4 @@ The structure of the object received by an activity instance:
 
 Each activity instance receives only the product unit relevant to its grouping and granularity, as well as the socialStructure of the members of the activity instance, with the primary grouping key removed. 
 
-The output product of each activity is 
+The output product of each activity is taken from its reactive data structure. The activity can optionally provide an `exportData` function, which takes the reactive data object, and returns the product unit. All the product units from the activity instances are collected, and aggregated into a mapped product.
