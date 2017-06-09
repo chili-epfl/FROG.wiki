@@ -3,6 +3,11 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Social structure]]
 - [[Product]]
 
+Videos
+- [Short scenario from Learning at Scale 2017](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
+- [8 min video showing designing and running a graph where students work on Hypothes.is annotations](https://youtu.be/ovfBWh1YveE)
+- [44 min presentation at UPF in Barcelona where Stian describes his PhD thesis, and the ideas and architecture behind FROG](https://www.youtube.com/watch?v=DuLrm-9N3lQ)
+
 Other resources
 
 - [FROG architecture](https://docs.google.com/document/d/14beTl8fCJcOFTin7ICd1C5Y0EnKCdV9WDPFjaQXzP3w/edit) - this gives you a rough overview of how the different parts fit together. It does not specify APIs etc, and many details might have changed already. 
