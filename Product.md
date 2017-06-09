@@ -26,7 +26,7 @@ Other examples of product units could be a simple structure representing a form,
 { string: 'This is what I edited' }
 ```
 
-### Specifying product units
+### Specifying product unit shapes/types
 We will introduce a way for operators and activities to specify the exact shape of the data that they can accept, and the data that they produce. The graph editor will verify that the dataflow is valid, ie. that all downstream activities are able to accept the data produced by upstream activities/operators. If you need to connect two nodes which produce incompatible data structures, you need to introduce an operator in the middle, which transforms the source data format into something legible by the target.
 
 ## Products mapped to social groupings
@@ -98,11 +98,43 @@ This is how to specify that a single product applies to the whole class
 ```
 
 ## Mapping to planes (activities)
-FROG has three [[planes]], Plane 1 for individual activities, Plane 2 for team-based activities and Plane 3 for whole class activities. The incoming product to an activity must be at the same or higher level of granularity, for example:
+FROG has three [[planes]], Plane 1 for individual activities, Plane 2 for team-based activities and Plane 3 for whole class activities. The incoming product to an activity must be at the same or lower level of granularity as the activity, for example:
 
 - all activities can receive a 'whole class' data structure
 - a grouping-mapped product 
-  - can be received by a team-based activity, in which case the grouping must correspond to the grouping of the activity (this is enforced by the Graph Editor) 
+  - can be received by a team-based activity, in which case one of the groupings must correspond to the grouping of the activity (this is enforced by the Graph Editor) 
   - can be received by a Plane 1 activity, in which case all the students who match a certain grouping criteria will receive the corresponding product unit
 - only individual activities can receive products mapped to individual students
 
+## Data flow
+
+### Operators
+Operators receive an [[object]] as input, which has the following structure:
+
+```
+{ product: product || [product],
+  socialStructure: socialStructure,
+  globalStructure: globalStructure
+};
+```
+
+The product is one or more fully mapped products, as seen above. It is only an array if there are multiple product operators or activities linked to the operator. 
+
+Only a product operator can produce product output, which must be a single fully mapped product structure, as described above. 
+
+### Activities
+An activities has access to an arbitrarily complex reactive data structure, which is scoped to its grouping, resulting in a number of separate instances of the same activity (a single instance for class-based activities, one instance per grouping attribute for a team-based activity, and one instance per student for an individual activity). 
+
+When an activity is instantiated (when the teacher chooses 'next activity', and the activity is about to become activated), an optional `activity.mergeFunction` is called once for each instance, and takes two arguments, an instance-specific object, and a dataFn which can manipulate that instance's reactive data structure. 
+
+The structure of the object received by an activity instance:
+
+```js
+{ product: instanceRelevantProductUnit,
+  socialStructure: instanceRelevantSocialStructure
+};
+```
+
+Each activity instance receives only the product unit relevant to its grouping and granularity, as well as the socialStructure of the members of the activity instance, with the primary grouping key removed. 
+
+The output product of each activity is 
