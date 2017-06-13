@@ -131,8 +131,10 @@ An operator could then produce the following output:
 ```js
 { structure: { grouped: 'role' },
   payload: {
-    chef: { config: { url: 'https://youtube.com/crazychef' } },
-    waiter: { config: { url: 'https://youtube.com/servingnicely' } }
+    chef: { config: { url: 'https://youtube.com/crazychef' },
+            data:  [1, 2, 3] },
+    waiter: { config: { url: 'https://youtube.com/servingnicely' },
+              data: [2,3,4] }
   }
 };
 ```
@@ -140,9 +142,12 @@ An operator could then produce the following output:
 Merging this with the config above, would result in the activity instance for chefs receiving the following product as input:
 
 ```js
-{ config: { url: 'https://youtube.com/crazychef' },
-  autoPlay: no,
-  speed: '1x'
+{ config: 
+  { url: 'https://youtube.com/crazychef' ,
+    autoPlay: no,
+    speed: '1x'},
+  data: [ 1, 2, 3 ]
+}
 };
 ```
 
