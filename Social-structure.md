@@ -1,4 +1,10 @@
 ## Introduction
+FROG is a social learning system, with activities happening on three [[social planes]], where we often want to put students into different groups, distribute different data to different students, or give some students different interfaces from other students. A naive approach would be to have a simple mapping between student and group, however we often require more complex mappings. An example is a jigsaw-script, where the student is simultaneously member of group 3, but also of an expert group of earthquake engineers. Another example is where a student is a member of group 3, but within group 3 has a specific role. 
+
+To express this, we use a set of attributeKeys and attributeValues. In team-based activities, one attributeKey is used as grouping variable, meaning that an instance of the activity is created for each attributeValue matching that attributeKey. (In this way, one could have one discussion activity grouped by the `group` attributeKey, and a second grouped by the `role` attribute key). Activities also receive the social structure of their instance members, and can configure functionality based on it. Finally, product is mapped to social attributes, allowing activities to display specific information, or behave in different ways, depending on incoming data or configuration.
+
+There is no such thing as a global social structure, rather, social structures are created by social operators, and passed to activities, or to other social operators, which can modify the structures (for example rotate the groups), and pass them on. All operators and activities receive social structures, but only social operators can produce/modify them.
+
 Each student has a unique ID, and in the social structure, is always referred to through the ID. The social structure can be expressed in two ways, containing exactly the same information, socialStructure and studentStructure.
 
 ## studentStructure
