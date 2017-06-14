@@ -2,23 +2,41 @@
 Each student has a unique ID, and in the social structure, is always referred to through the ID. The social structure can be expressed in two ways, containing exactly the same information, studentFocused and groupingFocused.
 
 ## studentFocused
-Each student can have a number of `grouping: attribute` pairs, for example the two students aa and bb could be described as follows (student-focused social structure):
+Each student can have a number of `attributeKey: attributeValue` pairs. Flow:
+
+```js
+export type studentFocusedT = {
+  [studentId: string]: { [attributeKey: string | number]: string | number }
+};
+```
+
+For example the two students aa and bb could be described as follows:
 
 ```js
 { aa: { group: 1, role: 'chef', color: 'red' },
   bb: { group: 2, role: 'waiter' },
   cc: { role: 'waiter' } }
 ```
+There is no requirement for an attribute to present for all students (see `color` above).
 
-This social structure is an object which must follow the exact pattern above, where `studentId`, `grouping` and `attribute` are all strings, and the set of `grouping:attribute` pairs is an object. There is no requirement for an attribute to present for all students (see `color` above).
+## attributeKeyFocused
+The other way of representing a social structure is a attribute-key-focused view, where each grouping has a number of `attributeValue:[student]` pairs. 
 
-## groupingFocused
-The other way of representing a social structure is a grouping-focused view, where each grouping has a number of `attribute:[student]` pairs. For example, the above social structure can also be represented as (grouping-focused social structure):
+Flow:
+```js
+export type attributeKeyFocusedT= {
+  [attributeKey: string | number]: {
+    [attributeValue: string | number]: string[]
+  }
+};
+```
+
+For example, the above social structure can also be represented as attributeKeyFocused:
 
 ```js
 { group: { '1': [ 'aa ' ], '2': [ 'bb' ] },
   role: { chef: [ 'aa' ], waiter: [ 'bb', 'cc' ] },
-  color: { red: 'aa' } }
+  color: { red: ['aa'] } }
 ```
 
 ## Helper functions
