@@ -39,7 +39,7 @@ For example, the above studentStructure can also be represented as a socialStruc
 ```
 
 ## Helper functions
-Below are some functions to manipulate social structures, and transform for one format to the other (all exported from `frog-utils`):
+Below are some functions to manipulate social structures, and transform from one format to the other (all exported from `frog-utils`):
 
 ```js
 function focusStudent(struct: socialStructureT): studentStructureT
@@ -61,6 +61,6 @@ A [[social operator]] returns a single socialStructure. The attributeKeys produc
 Operators and activities receive a single socialStructure as part of their [[object]]s. 
 
 ## Grouping attributeKey
-Each activity on [[Plane 2]] requires a grouping attributeKey. This grouping key must be present in the incoming socialStructure, which is enforced by the graph designer. The reactive data structure is specific to the students that share the same attribute of that primary grouping. For example, given the social structure above, if an activity had `role` as grouping, `aa` would be alone, whereas `bb` and `cc` would share a reactive data structure. Activities receive the other attributes for the members of its grouping, which can be used to customize the interaction (for example, someone could be designated author, and have write access, while all others have read access only). 
+Each activity on [[Plane 2]] requires a grouping attributeKey. This grouping key must be present in the incoming socialStructure, which is enforced by the graph designer. The reactive data structure is specific to the students that share the same attribute of that grouping. For example, given the social structure above, if an activity had `role` as grouping, `aa` would be alone, whereas `bb` and `cc` would share a reactive data structure. Activities receive the other attributes for the members of its grouping, which can be used to customize the interaction (for example, someone could be designated author, and have write access, while all others have read access only). 
 
 [[Product data]] for a [[Plane 2]] activity must be mapped to the same attributeKey as the grouping of that activity, or for 'all' students. 
