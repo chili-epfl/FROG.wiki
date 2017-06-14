@@ -1,7 +1,7 @@
 Welcome to the FROG wiki! These documents are works in progress, and might not reflect the exact state of the code right now.
 
-- [[Social structure]]
-- [[Product]]
+- [[socialStructure]]
+- [[activityData]]
 
 Videos
 - [Short scenario from Learning at Scale 2017](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
