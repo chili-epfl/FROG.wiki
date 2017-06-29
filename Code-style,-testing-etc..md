@@ -1,3 +1,11 @@
+## General approach
+In general, we prefer 
+
+- functional-style Javascript, using ES6 syntax (fat-arrow functions, destructuring, etc)
+- shorter functions with good names, and easier testability, compared to very long and complex functions
+- pure React components (functions) when possible (ie. no life-cycle events or state necessary - we're also experimenting with things like recompose, see the withVisibility HOC)
+- shorter and more focused React components, rather than one large and complex one
+
 ## Formatting
 We use [prettier](https://github.com/prettier/prettier) for all JS files, with the only special setting being --single-quotes. There are plugins for all major editors. 
 
