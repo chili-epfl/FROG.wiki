@@ -22,3 +22,9 @@ When adding a new operator/activity, there are a few steps to be taken. Key manu
 - add the package to `./frog/package.json` (version: '*')
 - add the package to either `/.frog/imports/activityTypes.js` or `./frog/imports/operatorTypes.js` (import it, and add it to the array)
 
+This is all you need to do if you are planning to run `initial_setup.sh` again. (If you have already run `./initial_setup.sh`, you should do a `git clean -fdx` from the root directory first). If not, you need to also:
+
+- symlink all the packages, including `.bin`, from the root `node_modules` to the new package `node_modules`
+- symlink `./frog-utils` to the new package `node_modules`
+- symlink the new package to `./frog/node_modules`
+
