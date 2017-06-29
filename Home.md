@@ -1,5 +1,9 @@
 Welcome to the FROG wiki! These documents are works in progress, and might not reflect the exact state of the code right now.
 
+Onboarding of developers
+- Code style/testing etc.
+
+Specs/definitions
 - [[socialStructure]]
 - [[activityData]]
 
