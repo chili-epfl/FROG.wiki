@@ -9,6 +9,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[activityData]]
 
 ### Videos
+- [How to create a new activity in FROG (24:30)](https://www.youtube.com/watch?v=54Fab3C1TM4)
 - [Short scenario from Learning at Scale 2017](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
 - [8 min video showing designing and running a graph where students work on Hypothes.is annotations](https://youtu.be/ovfBWh1YveE)
 - [44 min presentation at UPF in Barcelona where Stian describes his PhD thesis, and the ideas and architecture behind FROG](https://www.youtube.com/watch?v=DuLrm-9N3lQ)
