@@ -62,3 +62,16 @@ const d = { age: 'number', description: 'string' }
 - `check(b, a)` will be valid, because `description` is optional, and it's not a problem to provide extra keys
 - `check(a, d)` will not be valid, because optional strings in a source type definition is discarded
 - `check(c, a)` will not be valid, because when the `description` is provided, its type must match
+
+## Any
+The special variable `any` will match any incoming data. It can only be used from a target type definition, and it is expected to only be used by operators which pass some data through, rather than for activity types which will require specific data types to be able to display them. For example:
+
+```js
+const a = ['any']
+const b = [{ age: 'number' }]
+const c = { age: 'number' }
+```
+
+- `check(b, a)` is valid, because `a` expects an array with any value
+- `check(a, b)` is invalid, because `any` is disregarded from source, and thus `b` cannot find the object it's looking for
+- `check(c, a)` is invalid, because `a` requires an array, not an object
