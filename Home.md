@@ -8,6 +8,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[socialStructure]]
 - [[activityData]]
 - [[Type checking]]
+- [[Type definitions]]
 
 ### Videos
 - [How to create a new activity in FROG (24:30)](https://www.youtube.com/watch?v=54Fab3C1TM4)
