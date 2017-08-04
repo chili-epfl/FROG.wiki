@@ -75,3 +75,14 @@ const c = { age: 'number' }
 - `check(b, a)` is valid, because `a` expects an array with any value
 - `check(a, b)` is invalid, because `any` is disregarded from source, and thus `b` cannot find the object it's looking for
 - `check(c, a)` is invalid, because `a` requires an array, not an object
+
+`Any` can also be used to specify a structural transformation. Anytime the chain checker encounters a type called `any` or matching `any-*`, it will store a reference to what the `any` type matches in the input type, and substitute this in the output type. As an example: 
+
+```js
+const typedef = {
+  input: { Id: 'any-1' },
+  output: ['any-1']
+};
+```
+
+This type definition specifies an operator which transforms an id-mapped object, to an array. 
