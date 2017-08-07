@@ -3,6 +3,7 @@ _Since a lot of work has happened while Louis was away, and also some while Roma
 # Smaller things:
 - createActivity became createPackage, and can create activities and operators (needs a bit more testing)
 - removed autopublish. However, we're still publishing all collections to all users (only distinguishing between teacher and others), should restrict this further.
+- ac/op packages can now export multiple ac/ops in an array
 
 # Nicer selector for activities/operators: 
 - all ac/op have shortDesc and description added to packages. When choosing new ac/op, shortDesc is shown, and can be expanded. Search is also provided (full-text for title/shortDesc/description). 
@@ -25,3 +26,25 @@ _Since a lot of work has happened while Louis was away, and also some while Roma
 ## Possible improvements
 - The code for the UI (Validator.js etc) is getting quite convoluted, and should be refactored, although not urgent. Not sure it makes sense to use SVG instead of a simple div. 
 - We're adding a lot of color coding to nodes, and we might add more in the future - should probably rethink a bit at some point. Previously the border color changed to show whether an activity was selected, currently the border color reflects error status, and there's an additional border, a few pixels out, added when selected. Works, but maybe not perfect.
+- I am planning to add some highlighting of which nodes are valid drag-targets, when dragging a connection line, once I have the type checking of activityData finalized. 
+
+# Tracing social structures
+- Operators now specify which social structures they produce ([doc](https://github.com/chili-epfl/FROG/wiki/Flow-of-social-structure)).
+- Config forms can specify that a given field is a social structure, and this is shown as a pull-down with available social structures
+- All flow of social structures is verified:
+  - Any op / ac specifying incoming social attributes (through groupingKey or in config) should actually have those social attributes incoming
+  - The attribute used in groupingKey cannot be used in config
+  - If more than one social operators is incoming, social attributes are not allowed to overlap
+
+## Future work
+- This seems to work pretty well, however more practical testing is needed. The UI of warnings in sidepanel etc might be improved.
+
+# Enhanced form / conditional fields
+- We have a wrapper around react-jsonschema-form called EnhancedForm (in frog-utils), which for now is able to deal with conditional fields, conditions can be static on a boolean, or a function that takes formData as input. This is used for ac/op config
+
+## Future work
+- There are a lot of properties in the ac/op package definition, and some confusion about what should be in meta, etc. We should rethink this a bit, and nail it down (and document it)
+
+# LTI integration (for Moodle, EdX etc)
+- Romain is working on this, I will help with verifying the LTI signature.
+
