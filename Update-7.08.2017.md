@@ -41,6 +41,7 @@ _Since a lot of work has happened while Louis was away, and also some while Roma
 
 ## Future work
 - This seems to work pretty well, however more practical testing is needed. The UI of warnings in sidepanel etc might be improved.
+- Currently all the social structure checks assume that all social structures are interchangeable... for groupingKey this makes sense - there is no semantic difference between groups: [1,2,3], and roles: ['chef', 'waiter']... However, for an activity which uses roles to distinguish between different roles during the activity, in the same instance (for example, only one person can edit, but everyone can see), it actually requires an activityStructure with specific attributeValues... Not sure how we would type-check that... (both on the incoming and outgoing side)
 
 # Enhanced form / conditional fields
 - We have a wrapper around react-jsonschema-form called EnhancedForm (in frog-utils), which for now is able to deal with conditional fields, conditions can be static on a boolean, or a function that takes formData as input. This is used for ac/op config
