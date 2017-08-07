@@ -12,4 +12,4 @@ meta: {
 }
 ```
 
-Each value can be either static or a function, which takes formData as input. Incoming/outgoing should be a type definition as specified in [[Type definitions]]. incomingStructure and outgoingStructure should be `'all' | 'individual' | { groupingKey: string }`
+Each value can be either static or a function, which takes formData as input. Incoming/outgoing should be a type definition as specified in [[Type definitions]]. `outgoing` can use `any-?*` as back-references `incoming`.  incomingStructure and outgoingStructure should be `'all' | 'individual' | { groupingKey: string }`
