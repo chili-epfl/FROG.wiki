@@ -48,3 +48,10 @@ _Since a lot of work has happened while Louis was away, and also some while Roma
 # LTI integration (for Moodle, EdX etc)
 - Romain is working on this, I will help with verifying the LTI signature.
 
+# Type checking of activityData
+- This was a major challenge, but I've made a lot of progress I think. I came up with a format, and a checker (all on branch supertest). I've documented it [here](https://github.com/chili-epfl/FROG/wiki/Type-definitions)
+- I'm happy to hear your feedback, but there are some major issues before we finalize this work
+
+## Future work
+- Do we allow multiple incoming activityData to a product operator? I think the answer must be yes, because I can see many cases where we would need this - but how does this happen in practice, how do we type check this? Do we have multiple type definitions for different slots, etc. 
+- All my type checking effort was focused on making sure dataUnits were compatible, but I didn't think at all about social structure of activityData... For activities this is fine, since a single activity instance will always receive and produce a single dataUnit. For operators this is more complex. One idea was to have specific subtypes of operators (aggregation/distribution/transformation). Needs discussion! 
