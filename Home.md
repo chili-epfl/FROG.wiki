@@ -7,6 +7,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 ### Specs/definitions
 - [[socialStructure]]
 - [[activityData]]
+- [[ControlStructureT]]
 - [[Type checking]]
 - [[Type definitions]]
 - [[ Flow of social structure]]
