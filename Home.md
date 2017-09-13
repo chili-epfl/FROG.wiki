@@ -14,9 +14,16 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ### Videos
 - [How to create a new activity in FROG (24:30)](https://www.youtube.com/watch?v=54Fab3C1TM4)
-- [Short scenario from Learning at Scale 2017](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
 - [8 min video showing designing and running a graph where students work on Hypothes.is annotations](https://youtu.be/ovfBWh1YveE)
 - [44 min presentation at UPF in Barcelona where Stian describes his PhD thesis, and the ideas and architecture behind FROG](https://www.youtube.com/watch?v=DuLrm-9N3lQ)
+
+### Papers
+- [FROG: rapid prototyping of collaborative learning scenarios. EC-TEL, Tallinn, 12-15 September, 2017.](https://infoscience.epfl.ch/record/230014/files/ECTEL%20FROG%20Demo.pdf)
+- Orchestration Graphs: Enabling Rich Social Pedagogical Scenarios in MOOCs. Learning at Scale, Boston, Massachusetts, USA, April 20-21, 2017.
+  - [paper](https://infoscience.epfl.ch/record/225985/files/WiP%20paper.pdf)
+  - [demo paper](https://infoscience.epfl.ch/record/225985/files/Demo%20paper.pdf)
+  - [poster](https://infoscience.epfl.ch/record/225985/files/1163_Poster.pdf)
+  - [short scenario video](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
 
 ### Other resources
 - [FROG architecture](https://docs.google.com/document/d/14beTl8fCJcOFTin7ICd1C5Y0EnKCdV9WDPFjaQXzP3w/edit) - this gives you a rough overview of how the different parts fit together. It does not specify APIs etc, and many details might have changed already. 
