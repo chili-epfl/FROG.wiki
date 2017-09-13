@@ -1,16 +1,6 @@
 Welcome to the FROG wiki! These documents are works in progress, and might not reflect the exact state of the code right now.
 
-### Onboarding of developers
-- [[Code style, testing etc.]]
-- [[Development workflow and tools]]
-
-### Specs/definitions
-- [[socialStructure]]
-- [[activityData]]
-- [[ControlStructureT]]
-- [[Type checking]]
-- [[Type definitions]]
-- [[ Flow of social structure]]
+# Research and introduction
 
 ### Videos
 - [How to create a new activity in FROG (24:30)](https://www.youtube.com/watch?v=54Fab3C1TM4)
@@ -24,6 +14,20 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
   - [demo paper](https://infoscience.epfl.ch/record/225985/files/Demo%20paper.pdf)
   - [poster](https://infoscience.epfl.ch/record/225985/files/1163_Poster.pdf)
   - [short scenario video](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
+
+# Development
+
+### Onboarding of developers
+- [[Code style, testing etc.]]
+- [[Development workflow and tools]]
+
+### Specs/definitions
+- [[socialStructure]]
+- [[activityData]]
+- [[ControlStructureT]]
+- [[Type checking]]
+- [[Type definitions]]
+- [[ Flow of social structure]]
 
 ### Other resources
 - [FROG architecture](https://docs.google.com/document/d/14beTl8fCJcOFTin7ICd1C5Y0EnKCdV9WDPFjaQXzP3w/edit) - this gives you a rough overview of how the different parts fit together. It does not specify APIs etc, and many details might have changed already. 
