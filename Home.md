@@ -22,6 +22,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Development workflow and tools]]
 
 ### Specs/definitions
+- [[ActivityPackage]]
 - [[socialStructure]]
 - [[activityData]]
 - [[ControlStructureT]]
