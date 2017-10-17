@@ -1,5 +1,22 @@
+## Pre-requisites
+Because of the complex directory structure, and scripts relying on bash etc, it might be difficult to get the development environment configured on Windows. In that case, we recommend a virtual machine with Ubuntu. Scripts are tested on both OSX and Linux. 
+
 ## Getting started
 Make sure you have `node` and `meteor` installed, check out the github repo, run `./initial_setup.sh`, go to `./frog`, and run `meteor`. 
+
+- [Meteor](https://www.meteor.com/install)
+- [Node](https://nodejs.org/en/download/)
+
+## Error messages
+Note that the following is expected and does not represent a problem
+
+```bash
+Unable to resolve some modules:
+
+  "bufferutil" in /Users/stian/src/FROG/frog/node_modules/ws/lib/BufferUtil.js (os.osx.x86_64)
+  "utf-8-validate" in /Users/stian/src/FROG/frog/node_modules/ws/lib/Validation.js (os.osx.x86_64)
+  "hiredis" in /Users/stian/src/FROG/frog/node_modules/redis-parser/lib/hiredis.js (os.osx.x86_64)
+```
 
 ## Repository structure
 The repository is fairly complex, but we try to supply a number of tools to make it easier to work with. 
