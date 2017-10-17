@@ -7,7 +7,7 @@ In general, we prefer
 - shorter and more focused React components, rather than one large and complex one
 
 ## Formatting
-We use [prettier](https://github.com/prettier/prettier) for all JS files, with the only special setting being --single-quotes. There are plugins for all major editors. 
+We use [prettier](https://github.com/prettier/prettier) for all JS files, with the only special setting being `--single-quotes`. There are plugins for all major editors. 
 
 Running `npm start fix` from the root applies prettier formatting to all files, and runs ESlint on the whole project (we have excluded all ESLint errors related to formatting, other than checking that Prettier has been applied to the project). 
 
@@ -24,7 +24,7 @@ We use [ESLint](http://eslint.org/) to check for common mistakes or bad practice
 
 Flow only checks files with `// @flow` as the first line. The only required annotations are on exports, all other functions can be interpreted, however it can add to documentation and improve errors to add annotations to all functions. 
 
-We have a set of shared type definitions in `frog-utils/src/types.js`. It is expected that all operators and activities will import and use the appropriate types (`ActivityPackageT` for example), as well as all functions operating on any of the defined data types ([[activityData]] and [[socialStructure]]). 
+We have a set of shared type definitions in [`./frog-utils/src/types.js`](https://github.com/chili-epfl/FROG/blob/master/frog-utils/src/types.js). It is expected that all operators and activities will import and use the appropriate types (`ActivityPackageT` for example), as well as all functions operating on any of the defined data types ([[activityData]] and [[socialStructure]]). 
 
 Again, there are good editor plugins for most editors. You can also run `npm start flowTest` from the root directory. 
 
