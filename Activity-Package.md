@@ -83,3 +83,54 @@ const meta = {
   ]
 };
 ```
+
+## Config
+Activities are usually configurable - this could be necessary information, like the `url` for a video player, or modifying how the activity works, like whether the video should be autoplaying, whether the students should be allowed to enter new ideas in a brainstorming interface, etc. When the designer adds an activity to a graph, and chooses this activity type, they will be asked to configure the activity based on the configuration specification.
+
+We use [`react-jsonschema-form`](https://github.com/mozilla-services/react-jsonschema-form) to render the configuration forms. You can experiment with their [live playground](https://mozilla-services.github.io/react-jsonschema-form/). In addition to the standard fields, we also offer a special fields, `socialAttribute`, which lets designers pick an incoming `groupingKey` that has not been used as the activity's primary `groupingKey` (see [[Flow of social structure]]. This could be used if you wanted students to see or have access to different actions based on their social structure.
+
+### Configuring display
+You can configure the display of the form through `configUI`, for example to make fields conditional of other fields (ie. if condition is not fulfilled, a field will not be displayed). The condition can either be the string id of another field (which should be a boolean), or a function that takes `formData` as input, and outputs true/false. Example:
+
+```js
+const configUI = {
+  socialEdit: { conditional: 'formBoolean' },
+  grouping: { conditional: formData => !formData.individual }
+}
+```
+
+### Validating
+It is important to be able to validate the configuration of the activity, to make sure that activities will have the information it needs at run time. To do this, there are two approaches. The first is to add obligatory fields to the config definition itself. Here is an example:
+
+```js
+const config = {
+  type: 'object',
+  required: ['text'],
+  properties: {
+    text: {
+      type: 'string',
+      title: 'Guidelines'
+    },
+    formBoolean: {
+      type: 'boolean',
+      title: 'Should students submit new ideas?',
+      default: true
+    }
+  }
+};
+```
+
+Fields are also automatically validated according to their types (string, number, etc). For more complex validations, we offer the field `validateConfig`, which should contain an array of functions taking `formData` as input, and returning either null, or an error object. Example:
+
+```js
+const validateConfig = [
+  data =>
+    data.image && data.quadrants
+      ? {
+          err:
+            'You cannot have both a background image and quadrants at the same time'
+        }
+      : null
+];
+```
+
