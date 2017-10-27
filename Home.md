@@ -4,9 +4,9 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ### Videos
 #### Up-to-date
-- [Installation and initial setup](https://www.youtube.com/watch?v=QutJR7W5ib8)
-- [Preview functionality](https://www.youtube.com/watch?v=HQDD8-T4ilU&t=18s)
-- [How to use the graph editor and teacher orchestration view](https://www.youtube.com/watch?v=GOsFwaKBFvs&feature=youtu.be)
+- [Installation and initial setup (3:21)](https://www.youtube.com/watch?v=QutJR7W5ib8)
+- [Preview functionality (10:49)](https://www.youtube.com/watch?v=HQDD8-T4ilU&t=18s)
+- [How to use the graph editor and teacher orchestration view (17:25)](https://www.youtube.com/watch?v=GOsFwaKBFvs&feature=youtu.be)
 
 #### Old
 - [How to create a new activity in FROG (24:30)](https://www.youtube.com/watch?v=54Fab3C1TM4)
