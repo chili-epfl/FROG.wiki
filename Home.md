@@ -3,6 +3,12 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 # Research and introduction
 
 ### Videos
+#### Up-to-date
+- [Installation and initial setup](https://www.youtube.com/watch?v=QutJR7W5ib8)
+- [Preview functionality](https://www.youtube.com/watch?v=HQDD8-T4ilU&t=18s)
+- [How to use the graph editor and teacher orchestration view](https://www.youtube.com/watch?v=GOsFwaKBFvs&feature=youtu.be)
+
+#### Old
 - [How to create a new activity in FROG (24:30)](https://www.youtube.com/watch?v=54Fab3C1TM4)
 - [8 min video showing designing and running a graph where students work on Hypothes.is annotations](https://youtu.be/ovfBWh1YveE)
 - [44 min presentation at UPF in Barcelona where Stian describes his PhD thesis, and the ideas and architecture behind FROG](https://www.youtube.com/watch?v=DuLrm-9N3lQ)
