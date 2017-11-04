@@ -21,6 +21,9 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
   - [poster](https://infoscience.epfl.ch/record/225985/files/1163_Poster.pdf)
   - [short scenario video](https://www.youtube.com/watch?v=HQ9AyzLOn3Q)
 
+## Other
+- [Post](https://groups.google.com/d/msg/sharejs/N7QBY-qI2O4/EhFPxF2GAgAJ) about how we use ShareDB
+
 # Development
 
 ### Onboarding of developers
