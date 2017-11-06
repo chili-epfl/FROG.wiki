@@ -23,6 +23,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ## Other
 - [Post](https://groups.google.com/d/msg/sharejs/N7QBY-qI2O4/EhFPxF2GAgAJ) about how we use ShareDB
+- [[Redesign]] process
 
 # Development
 
@@ -38,7 +39,6 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Type checking]]
 - [[Type definitions]]
 - [[Flow of social structure]]
-- [[Redesign]]
 
 ### Other resources
 - [FROG architecture](https://docs.google.com/document/d/14beTl8fCJcOFTin7ICd1C5Y0EnKCdV9WDPFjaQXzP3w/edit) - this gives you a rough overview of how the different parts fit together. It does not specify APIs etc, and many details might have changed already. 
