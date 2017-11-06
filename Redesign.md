@@ -1,0 +1,4 @@
+Here I will collect resources related to the redesign effort of the FROG interface
+
+- [Design proposal by Tony, summer '17](https://github.com/chili-epfl/FROG/issues/292) - this was a mockup of the graph editor, followed by discussion
+- [Design proposal by Renato, November '17](https://docs.google.com/presentation/d/1JZUxjIHlAuANHPSj876ULdAQBBXQoAj0GyAG3Duj6n4/edit?usp=sharing) - detailed mockups of graph editor/preview etc.
