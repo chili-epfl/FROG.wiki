@@ -30,6 +30,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 ### Onboarding of developers
 - [[Code style, testing etc.]]
 - [[Development workflow and tools]]
+- [[Deployment]]
 
 ### Specs/definitions
 - [[Activity Package]]
