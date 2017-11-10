@@ -62,3 +62,10 @@ We use Digital Ocean droplets, as well as two CHILI servers for Nginx load-balan
 - run `mup deploy --cached-build` if something went wrong with the deploy, but you don't want to rebuild the app
 - run `mup reconfig` if you only changed `mup.js` or `settings.json`
 - *Note: if you try to do `mup deploy` before having set up up the `autossh`, the Docker container will fail to start, and be caught in a restart-loop`
+
+### Updating Nginx configs
+- on `icchilisrv4.epfl.ch`, edit `/etc/nginx/sites-available/default`, and update the ip addresses in `upstream meteor` (listing all the `frog*` servers)
+- on `icchilisrv3.epfl.ch`, edit `/etc/nginx/sites-available/default`, and update the ip addresses in `upstream sharedb` (listing all the `sharedb*` servers, make sure to include the port `3002`)
+- on both, run `nginx -t` to verify the config, and then `service nginx reload`
+- to test that ShareDB is functional, run `node test_sharedb_instance.js wss://icchilisrv3.epfl.ch` etc from your local computer
+
