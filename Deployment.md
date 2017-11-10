@@ -36,6 +36,29 @@ We use Digital Ocean droplets, as well as two CHILI servers for Nginx load-balan
 ### Set up autossh links
 - `send input to all servers`, then `tmux`
 - find the ip of `frog-head` and `sharedb-head`, I'm going to use `frog-head` and `sharedb-head` below, but it must be replaced by the actual IPs
-- for `frog1-3`: `/usr/lib/autossh/autossh -M 0 -N -q -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -p 22 root@sharedb -L 27017:127.0.0.1:27017 -L 6379:127.0.0.1:6379`
+- for `frog*` and `sharedb1-3`: `/usr/lib/autossh/autossh -M 0 -N -q -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -p 22 root@sharedb-head -L 27300:127.0.0.1:27300 -L 6379:127.0.0.1:6379` (this forwards Redis and Mongo for ShareDB)
+  - make sure to type `yes`. It should not print anything, but also not return to the command prompt
+- for `frog1-3`: `Ctrl+b c` for new tmux window, then `/usr/lib/autossh/autossh -M 0 -N -q -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -p 22 root@frog-head -L 27017:127.0.0.1:27017`
+- for `sharedb1-3`: 
 
+### Starting ShareDB (in all sharedb*)
+- `ctrl+b c` for new tmux window
+- `git clone https://github.com/chili-epfl/frog`
+- install node8:
+  ``` 
+  curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+  sudo apt-get install -y nodejs
+  ```
+- `npm install -g forever`
+- `cd frog/sharedb; npm install`
+- `forever index.js` - you should see 'FROG ShareDB server started'
+- to test that ShareDB is functional, run `node test_sharedb_instance.js ws://sharedb1:3002` etc from your local computer
 
+### Deploying Meteor
+- git checkout (or update) `keybase://team/unilwip/frog-deploy`
+- update `mup.js` with the relevant ip addresses
+- run `mup setup` the first time you are dealing with new servers
+- run `mup deploy` every time you have made a code change
+- run `mup deploy --cached-build` if something went wrong with the deploy, but you don't want to rebuild the app
+- run `mup reconfig` if you only changed `mup.js` or `settings.json`
+- *Note: if you try to do `mup deploy` before having set up up the `autossh`, the Docker container will fail to start, and be caught in a restart-loop`
