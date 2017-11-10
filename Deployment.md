@@ -70,3 +70,23 @@ We use Digital Ocean droplets, as well as two CHILI servers for Nginx load-balan
 - on both, run `nginx -t` to verify the config, and then `service nginx reload`
 - to test that ShareDB is functional, run `node test_sharedb_instance.js wss://icchilisrv3.epfl.ch` etc from your local computer
 
+### Verifying startup
+- you can check `docker ps` on any of the `frog*` servers, and you can tell whether the image is constantly rebooting or it's up for however many minutes since you deployed
+- you can visit individual Meteor servers (if you added the ips to your `/etc/hosts`, you can go to `frog-head/` etc in your browser)
+- you can visit `https://icchilisrv4.epfl.ch`
+- when visiting, look at the websockets in dev console, to see that both (Meteor and ShareDB) initialize, and there is no reloading or timeouts
+
+### Updating code
+- when you update code, you should only have to `mup deploy`, everything else should keep working
+
+### Backing up data after a run
+- export session from FROG teacher view
+- ssh to `frog-head`, run 
+  ```
+  apt install -y zip
+  mongodump -o frog
+  mongodump --port 27300 -o sharebd
+  zip -r export.zip *
+  ```
+  and then `scp root@frog-head:~/export.zip .` from your local computer
+- if you use a file server, ssh to each file server, zip all the files in `/mnt/data`, and copy them over in the same way
