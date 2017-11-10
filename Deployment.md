@@ -61,7 +61,8 @@ We use Digital Ocean droplets, as well as two CHILI servers for Nginx load-balan
 - run `mup deploy` every time you have made a code change
 - run `mup deploy --cached-build` if something went wrong with the deploy, but you don't want to rebuild the app
 - run `mup reconfig` if you only changed `mup.js` or `settings.json`
-- *Note: if you try to do `mup deploy` before having set up up the `autossh`, the Docker container will fail to start, and be caught in a restart-loop`
+- *Note: if you try to do `mup deploy` before having set up up the `autossh`, the Docker container will fail to start, and be caught in a restart-loop`*
+- *Note: it is not unusual for `mup deploy` to take 10-15 minutes, so try to avoid changing code just before you are planning to run a graph`*
 
 ### Updating Nginx configs
 - on `icchilisrv4.epfl.ch`, edit `/etc/nginx/sites-available/default`, and update the ip addresses in `upstream meteor` (listing all the `frog*` servers)
