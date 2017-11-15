@@ -2,9 +2,7 @@
 You need to specify the URL of ShareDB.
 
 Create a file called `settings.json` in `./frog`, containing:
-
 ```
 "public": { "sharedburl": "ws://yourip.210.1:3002" }}
 ```
-
 and start meteor with `meteor --settings settings.json`
