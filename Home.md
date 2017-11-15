@@ -31,6 +31,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Code style, testing etc.]]
 - [[Development workflow and tools]]
 - [[Deployment]]
+- [[FAQ/Common problems]]
 
 ### Specs/definitions
 - [[Activity Package]]
