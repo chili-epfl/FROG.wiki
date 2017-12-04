@@ -1,5 +1,7 @@
 Welcome to the FROG wiki! These documents are works in progress, and might not reflect the exact state of the code right now.
 
+Note that there are some bugs with the graph editor on Firefox (#717) which we will attempt to fix. In the meantime, Chrome is the recommended browser. PRs to improve compatibility with other browsers are welcome.
+
 # Research and introduction
 
 ### Videos
