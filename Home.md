@@ -5,6 +5,11 @@ _Note that there are some bugs with the graph editor on Firefox ([#718](https://
 # Research and introduction
 
 ### Videos
+
+#### Experimental
+- [Embedding H5P activities in FROG](https://www.youtube.com/watch?v=Gk5iiXqh7Tg)
+- [Prototype of FROG stand-alone activities with streaming analytics](https://www.youtube.com/watch?v=SrBVhU-sH8k)
+
 #### Up-to-date
 - [Installation and initial setup (3:21)](https://www.youtube.com/watch?v=QutJR7W5ib8)
 - [Preview functionality (10:49)](https://www.youtube.com/watch?v=HQDD8-T4ilU&t=18s)
