@@ -49,6 +49,7 @@ _Note that there are some bugs with the graph editor on Firefox ([#718](https://
 - [[Type checking]]
 - [[Type definitions]]
 - [[Flow of social structure]]
+- [[Headless activity API]]
 
 ### Other resources
 - [FROG architecture](https://docs.google.com/document/d/14beTl8fCJcOFTin7ICd1C5Y0EnKCdV9WDPFjaQXzP3w/edit) - this gives you a rough overview of how the different parts fit together. It does not specify APIs etc, and many details might have changed already. 
