@@ -7,6 +7,7 @@ _Note that there are some bugs with the graph editor on Firefox ([#718](https://
 ### Videos
 
 #### Experimental
+- [WebRTC for group communication (0:43)](https://youtu.be/pz3c53P_IBk)
 - [Embedding H5P activities in FROG (4:45)](https://www.youtube.com/watch?v=Gk5iiXqh7Tg) 
 - [Prototype of FROG stand-alone activities with streaming analytics (22:03)](https://www.youtube.com/watch?v=SrBVhU-sH8k) 
 
