@@ -21,23 +21,23 @@ Unable to resolve some modules:
 ## Repository structure
 The repository is fairly complex, but we try to supply a number of tools to make it easier to work with. 
 
-The main FROG program is in `./frog`, and is a Meteor package. It is run by typing `meteor` once in that directory. This starts the meteor development server, which watches all files (including symlinked node modules) and automatically reloads on change. It includes Babel and all other build-steps that would otherwise be done by Webpack, etc (these only apply to files in `./frog`, not dependencies). 
+The main FROG program is in `./frog`, and is a Meteor package. It is run by typing `meteor` once in that directory. This starts the meteor development server, which watches all files (including symlinked node modules) and automatically reloads on change. It includes Babel and all other build-steps that would otherwise be done by Webpack (these only apply to files in `./frog`, not dependencies). 
 
-All activities are independent npm packages, and are found in the `./ac` directory. Their directory names and package ids should be prefixed with `ac-`. They should all correspond to the `ActivityPackageT` type definition. Any change have to be rebuilt by Babel to get picked up by Meteor - the easiest way is to run `./run_and_watch_all.sh` while developing. This needs to be re-started when adding new packages.
+All activities are independent npm packages, and are found in the `./ac` directory. Their directory names and package ids should be prefixed with `ac-`. They should all correspond to the `ActivityPackageT` type definition. Any change have to be rebuilt by Babel to get picked up by Meteor - the easiest way is to run `npm start watchAll` while developing. This needs to be re-started when adding new packages.
 
 All operators are independent npm packages, and are found in the `./op` directory. Their directory names and package ids should be prefixed with `op-`. All operators should correspond to either the `productOperatorT` or `socialOperatorT` type definitions. 
 
 `frog-utils` contains shared type definitions and useful functions. It is the only package that is available to all other packages (both `./frog`, and `./ac/*`, `./op/*`), so any functionality shared between multiple packages should be placed there.
 
 ## Adding/changing dependencies
-To make the mono-repo structure easier to work with, we are using the [workspaces](https://yarnpkg.com/lang/en/docs/workspaces/) functionality of yarn. This functionality is very new, and still has some problems with Meteor. When trying add a dependency to a package, the safest way is to manually add the dependency to `package.json` of the relevant package, and to rerun the initial setup.
+To make the mono-repo structure easier to work with, we are using the [workspaces](https://yarnpkg.com/lang/en/docs/workspaces/) functionality of yarn. This functionality is very new, and still has some problems with Meteor. When trying to add a dependency to a package, the safest way is to manually add the dependency to `package.json` of the relevant package, and to rerun the initial setup.
 
 From the repository root:
 ```
 git clean -fdx; ./initial_setup.sh
 ```
 
-Note that this will remove all untracked files - either commit them temporarily, or `git stash` them.
+Note that this will remove all untracked files - either commit them temporarily or `git stash` them.
 
 If you still have problems, you can try 
 
@@ -45,7 +45,7 @@ If you still have problems, you can try
 killall -9 node
 ```
 
-and then restart `meteor`, and `./run_and_watch_all.sh`. The final thing to try is `meteor reset` in the `./frog` directory. Note that this will reset the Mongo database.
+and then restart `meteor`, and `npm start watchAll`. The final thing to try is `meteor reset` in the `./frog` directory. Note that this will reset the Mongo database.
 
 ## Adding a new operator/activity
 To add a new operator or activity, use the script `createPackage.js` in the following way:
