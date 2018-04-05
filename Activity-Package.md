@@ -51,7 +51,7 @@ This means that the shape of all the required or optional objects and functions 
 ## Metadata
 All activity types have a unique id (`id`), which should be the same as the package directory name, and the package name in package.json (except in the case of a single activity package exporting several activity types). 
 
-The only currently supported `type` is 'react-component'.
+Currently, the only supported `type` is 'react-component'.
 
 The `meta` object contains the `name`, which will be shown in the graph editor and preview interface, a `shortDesc` and `description`, which will be shown in the activity picker in the graph editor, as well as an `exampleData` object. 
 
