@@ -10,24 +10,26 @@ Each dashboardT contains a `mergeLog` function and optionally a `prepareDisplay`
 When an activity generates a log message with the function passed through the `logger` prop, it is annotated with extra data about the `activityId`, `userId`, etc, and stored in the database for future analysis. It is also sent to the `mergeLog` functions of all the associated dashboards of that activity. 
 
 ## mergeLog
-The `mergeLog` function is called with the `state`, which is a mutable simple JavaScript Object, initialized as `initData`, and `log` which contains a single log message. The `mergeLog` function should directly mutate this object, through for example:
+The `mergeLog` function is called with the `state`, which is a mutable simple JavaScript Object, initialized as `initData`, and `log` which contains a single log message (as well as `activity`, to access the `config`, etc). The `mergeLog` function should directly mutate this object, through for example:
 
 - setting (`state.x = 3`)
 - deleting keys (`delete state.x`)
 - operating on arrays (`push`, `splice`, `pop`, `shift`, etc)
 
-Note that Node is single-threaded, so there will never be any other modifying the value of `state` while a single `mergeLog` function is executing. Although `mergeLog` modifies the `state` directly, it should still be thought of as a "pure function" – given the same `state`, and the same `log`, `mergeLog` should always modify `state` in the same way - ie. given a certain `log` and a certain `state`, after running mergeLog(state, log), `state` should always be the same. 
+Note that Node is single-threaded, so there will never be any other modifying the value of `state` while a single `mergeLog` function is executing. Although `mergeLog` modifies the `state` directly, it should still be thought of as a "pure function" – given the same `state`, and the same `log`, `mergeLog` should always modify `state` in the same way - ie. given a certain `log` and a certain `state`, after running `mergeLog(state, log)`, `state` should always be the same. 
 
 Also important to ensure that `state` is always serializable to JSON, thus avoiding for example circular references. (`const a = {}; a.b = a` is valid JS, but will not work for dashboard states). Also important to not reassign `state`, ie. not doing `state = {}`, 
 
-__Implementation detail: We could of course also work in a purely functional manner, where the function returns a new `state`, and does not modify a mutable variable. However, since our `state` might become quite large (which is no problem, it's only stored in memory), and might be modified very frequently, even by changing a single key out of thousands, this seems like it would have large performance issues. If the mutability ever becomes an issue, let's revisit looking at something like `immer.js` or `Immutable.js` to enhance performance.__
+### Implementation detail
+_We could of course also work in a purely functional manner, where the function returns a new `state`, and does not modify a mutable variable. However, since our `state` might become quite large (which is no problem, it's only stored in memory), and might be modified very frequently, even by changing a single key out of thousands, this seems like it would have large performance issues. If the mutability ever becomes an issue, let's revisit looking at something like `immer.js` or `Immutable.js` to enhance performance._
 
-__Performance notes: As mentioned above, `state` is never written to the database, or synced across multiple servers (all log processing happens on a single designated server), or synced to the teacher's dashboard. Thus, it should be quite cheap to store all necessary contextual information in state. If the server restarts, it will automatically load all log messages from the database, and rerun `mergeLog` for all messages, to arrive at an updated `state` (only for currently open activities) - thus the necessity of `mergeLog` being "functionally pure", and not depending on for example Time.now().__
+### Performance notes
+_As mentioned above, `state` is never written to the database, or synced across multiple servers (all log processing happens on a single designated server), or synced to the teacher's dashboard. Thus, it should be quite cheap to store all necessary contextual information in state. If the server restarts, it will automatically load all log messages from the database, and rerun `mergeLog` for all messages, to arrive at an updated `state` (only for currently open activities) - thus the necessity of `mergeLog` being "functionally pure", and not depending on for example `Time.now()`._
 
 ## prepareDisplay
-The dashboard can optionally provide a `prepareDisplay` function, which receives the `state`, and returns the data which will be synced to the teacher's dashboard. The `prepareDisplay` function will never be called more than once per second, and only when at least one teacher is actively viewing that specific dashboard. If there is no such function, the `state` itself will be synced to the teacher's browser, but again maximum once per second, not each time it's updated.
+The dashboard can optionally provide a `prepareDisplay` function, which receives the `state` (as well as `activity`, to access the `config`, etc), and returns the data which will be synced to the teacher's dashboard. The `prepareDisplay` function will never be called more than once per second, and only when at least one teacher is actively viewing that specific dashboard. If there is no such function, the `state` itself will be synced to the teacher's browser, but again maximum once per second, not each time it's updated.
 
-Note: It's very important that `prepareDisplay` does not modify `state`. Perhaps we should cloneDeep `state` to ensure this, however that of course brings a fairly heavy performance penalty.
+Note: It's very important that `prepareDisplay` does not modify `state`. Perhaps we should `cloneDeep(state)` to ensure this, however that of course brings a fairly heavy performance penalty.
 
 ## Viewer
 The `Viewer` receives the `state`, as well as the normal properties, like `activity`, `instances`, `config`, etc. It is guaranteed that `state` will only update once per second. 
