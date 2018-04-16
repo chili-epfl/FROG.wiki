@@ -7,7 +7,7 @@ Each dashboardT contains a `mergeLog` function and optionally a `prepareDisplay`
 
 # Flow of data
 ## logger
-When an activity generates a log message with the function passed through the `logger` prop, it is annotated with extra data about the activityId, userId, etc, and stored in the database for future analysis. It is also sent to the `mergeLog` functions of all the associated dashboards of that activity. 
+When an activity generates a log message with the function passed through the `logger` prop, it is annotated with extra data about the `activityId`, `userId`, etc, and stored in the database for future analysis. It is also sent to the `mergeLog` functions of all the associated dashboards of that activity. 
 
 ## mergeLog
 The `mergeLog` function is called with the `state`, which is a mutable simple JavaScript Object, initialized as `initData`, and `log` which contains a single log message. The `mergeLog` function should directly mutate this object, through for example:
