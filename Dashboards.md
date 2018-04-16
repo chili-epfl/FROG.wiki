@@ -1,7 +1,7 @@
 This describes the new approach to dashboards which will be implemented with [#955](https://github.com/chili-epfl/FROG/pull/955).
 
 # Structure and exports
-Each ActivityPackage can optionally export a `dashboard` object, which contains a set of dashboardName: dashboardT key/values. 
+Each ActivityPackage can optionally export a `dashboard` object, which contains a set of `dashboardName/dashboardT` key/values. 
 
 Each dashboardT contains a `mergeLog` function and optionally a `prepareDisplay` function, which will all be executed on the server, and a `Viewer` component, which will be shown in the teacher's browser. There is also definition of initial data `(initData)`, and optionally `exampleLogs`.
 
