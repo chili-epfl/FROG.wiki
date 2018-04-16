@@ -29,7 +29,7 @@ _As mentioned above, `state` is never written to the database, or synced across 
 ## prepareDisplay
 The dashboard can optionally provide a `prepareDisplay` function, which receives the `state` (as well as `activity`, to access the `config`, etc), and returns the data which will be synced to the teacher's dashboard. The `prepareDisplay` function will never be called more than once per second, and only when at least one teacher is actively viewing that specific dashboard. If there is no such function, the `state` itself will be synced to the teacher's browser, but again maximum once per second, not each time it's updated.
 
-Note: It's very important that `prepareDisplay` does not modify `state`. Perhaps we should `cloneDeep(state)` to ensure this, however that of course brings a fairly heavy performance penalty.
+The `state` is cloned before being handed to `prepareDisplay`, so the function cannot have any influence on `state` outside of it's own context, only what it explicitly returns matters. This is different from `mergeLog`.
 
 ## Viewer
 The `Viewer` receives the `state`, as well as the normal properties, like `activity`, `instances`, `config`, etc. It is guaranteed that `state` will only update once per second. 
