@@ -2,7 +2,7 @@ Here are some resources related to the redesign effort of the FROG interface:
 
 * Design of Activities
   * Link to [Sketch File](https://sketch.cloud/s/Gq4ZY) that houses all design thinking for current/new activities. 
-  * We are starting to implement the Learning Items as well, which might force a bit of a rethink of both the interfaces, and which activity types that contain items that we really need - which can be merged, etc.
+  * We are starting to implement the Learning Items as well, which might force a bit of a rethink for how activities look.
  
 
 * [Session + Orchestration View Design proposal by Prastut, April, 18](https://docs.google.com/presentation/d/1OrMigJ-IiFdWy7XQ3lQ0Lgfxx7IjrGSg475h50zPq9A/edit?usp=sharing). 
