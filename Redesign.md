@@ -1,12 +1,17 @@
 Here are some resources related to the redesign effort of the FROG interface:
 
+* Design of Activities
+  * Link to [Sketch File](https://sketch.cloud/s/Gq4ZY) that houses all design thinking for current/new activities. 
+  * We are starting to implement the Learning Items as well, which might force a bit of a rethink of both the interfaces, and which activity types that contain items that we really need - which can be merged, etc.
+ 
+
 * [Session + Orchestration View Design proposal by Prastut, April, 18](https://docs.google.com/presentation/d/1OrMigJ-IiFdWy7XQ3lQ0Lgfxx7IjrGSg475h50zPq9A/edit?usp=sharing). 
   * Ongoing discussion in [#992](https://github.com/chili-epfl/FROG/issues/992). 
   * Link to [Sketch File](https://sketch.cloud/s/OaLD8). 
 
 * [Move to Material Design in #900](https://github.com/chili-epfl/FROG/pull/900). 
   * using [MUI](https://material-ui-next.com/) library. 
-  * Reasoning behind the move: It provides a set of guidelines and visual language which  helps abstract a lot of minute design thinking + it provides consistency to the platform. Speed is one of our primary concerns, and this move will help developers/designers to quickly ideate and ship things about.  
+  * Reasoning behind the move: It provides a set of guidelines and visual language which helps abstract a lot of minute design thinking + it provides consistency to the platform. Speed is one of our primary concerns, and this move will help developers/designers to quickly ideate and ship things about.  
 
 
 - [Design proposal by Prastut, March '18](https://docs.google.com/document/d/15tZE4ndBTIYEKb1xwytkim1FIPOyfSvJ4bxCnZ__TPY/edit?usp=sharing) - sums up all past proposals, setting up future goals in redesign and research around various UI libraries and concerns about integrating with toolset in the current platform.  
