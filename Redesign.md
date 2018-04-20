@@ -11,7 +11,7 @@ Here are some resources related to the redesign effort of the FROG interface:
 
 * [Move to Material Design in #900](https://github.com/chili-epfl/FROG/pull/900). 
   * using [MUI](https://material-ui-next.com/) library. 
-  * Reasoning behind the move: It provides a set of guidelines and visual language which helps abstract a lot of minute design thinking + it provides consistency to the platform. Speed is one of our primary concerns, and this move will help developers/designers to quickly ideate and ship things about.  
+  * Reasoning behind the move: It provides a set of guidelines and visual language which helps abstract a lot of minute design thinking + it provides consistency to the platform. Speed is one of our primary concerns, and this move will help developers/designers to quickly ideate and ship things.  
 
 
 - [Design proposal by Prastut, March '18](https://docs.google.com/document/d/15tZE4ndBTIYEKb1xwytkim1FIPOyfSvJ4bxCnZ__TPY/edit?usp=sharing) - sums up all past proposals, setting up future goals in redesign and research around various UI libraries and concerns about integrating with toolset in the current platform.  
