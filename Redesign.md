@@ -28,5 +28,4 @@ Here are some resources related to the redesign effort of the FROG interface:
 
 - [Mockups by Jenny](https://docs.google.com/presentation/d/1eCXdshD0nk6db0q2Tlu5crCX5kCrNMlfCUzEepgEW3c/edit#slide=id.g288aa31c05_3_236)
 
-- [Júlia Mockups]
-(https://docs.google.com/presentation/d/176mIEQ3aPSth8jYS9hHzFw-ACntSGGmBiSu7juq0eVM/edit?usp=sharing)
+- [Júlia Mockups](https://docs.google.com/presentation/d/176mIEQ3aPSth8jYS9hHzFw-ACntSGGmBiSu7juq0eVM/edit?usp=sharing)
