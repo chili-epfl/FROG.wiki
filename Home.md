@@ -4,6 +4,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ### Videos
 #### Experimental
+- [External operators and NLP (9:31)](https://www.youtube.com/watch?v=jI8A4Mu_qrQ)
 - [Learning Items Prototype (5:00)](https://www.youtube.com/watch?v=5cSc4v9Y2P4)
 - [FROG: Rich embeddable activities for collaborative learning. EduHubDays 2018. (23:18)](https://www.youtube.com/watch?v=5IHsXCBcbaI)
 - [WebRTC for group communication (0:43)](https://youtu.be/pz3c53P_IBk)
