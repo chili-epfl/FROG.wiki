@@ -116,3 +116,8 @@ Even though activities can manage their reactiveData any way they want, we sugge
 It's important to distinguish between the `id` (both the object key, and the `id` property), which refers to this specific instance, and the `li`, which refers to the learning item ID. Thus, you could have the same LI shared between different instances, but with different metadata (one group might vote it up, another will vote it down).
 
 In the future, ActivityPackages will supply a `outputDefinition` listing the types and descriptions of their added metadata, and operators will be able to operate in a generic fashion on these metadata items.
+
+# exampleData
+Supplying exampleData to support users previewing, and development, is very helpful. An `exampleData` item can now contain a property called `learningItems`. This should contain an array of objects containing an id, the liType, and the payload (and optionally any of the other metadata fields that are usually automatically generated).
+
+When specifying the reactiveData, you can then refer to the ids of the learning items, and it will work. There is an example in `ac-brainstorm`. 
