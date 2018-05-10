@@ -81,3 +81,34 @@ The render function will be called with the props listed above, and the content 
 # Editing Learning Items
 Not all Learning Items support editing, and you should not try to call edit on an LI that does not support it. For Learning Items that do support it, you can supply `type='edit'`, and the LI will be change to let the user synchronously modify it. There is no built-in support for completing editing, so you should supply a way for the user to signal that they are done, and then switch back to 'view'. Since all editing is synchronous, there is no need to "save" (there is also no way to abandon or undo editing).
 
+# Learning Items and activityData / operators
+There is no change to how activities' activityData works, and activities can continue without worrying at all about Learning Items, or include LIs, and store their references anyway it wants in the reactiveData. Note that reactiveData is scoped to a single instance, whereas a given liID is global, so if an operator sends the same liID to two different groups, the result of one of them deleting the li, would only mean removing the reference to it from that instance's reactiveData, however any editing of the LI would be seen by all the different instances that are displaying that LI. (On can of course ask an operator to make a copy of an LI, rather than forwarding its reference).
+
+Even though activities can manage their reactiveData any way they want, we suggest following a standard approach which will make interoperability easier: an object mapping IDs to objects that contain a reference to the li, as well as any activity-specific meta data. For `ac-brainstorm` for example, this looks like so:
+
+```js
+{
+  ckdfisjf988898: {
+    id: 'ckdfisjf988898',
+	li: 'cda43jkjfdfsdf',
+    liType: 'li-idea',
+    payload: { title: 'Hi', content: 'Hello' },
+    createdAt: '2018-05-10T12:02:07.525Z',
+    students: {},
+    score: 0
+  },
+  lskffd049034094: {
+    id: 'lskffd049034094',
+	li: 'cda4sdf89sdfzz',
+    liType: 'li-idea',
+    payload: { title: 'Uber', content: 'AirBnB for taxis' },
+    createdAt: '2018-05-10T12:02:07.525Z',
+    students: {},
+    score: 4
+  }
+}
+```
+
+It's important to distinguish between the `id` (both the object key, and the `id` property), which refers to this specific instance, and the `li`, which refers to the learning item ID. Thus, you could have the same LI shared between different instances, but with different metadata (one group might vote it up, another will vote it down).
+
+In the future, ActivityPackages will supply a `outputDefinition` listing the types and descriptions of their added metadata, and operators will be able to operate in a generic fashion on these metadata items.
