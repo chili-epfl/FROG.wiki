@@ -49,7 +49,7 @@ This directly shows either the Creator component of the liType specified, or cre
 <dataFn.LearningItem type='create' liType='li-idea' onCreate={id => ...} />
 ```
 
-This asks the engine to automatically insert one or more (Creator components can return multiple LIs, for example when dragging and dropping multiple files) into the ActivityRunner's reactive data, as a standard object with the metadata specified:
+This asks the engine to automatically insert one or more (Creator components can return multiple LIs, for example when dragging and dropping multiple files) into the ActivityRunner's reactive data, as a standard object with the metadata specified, following the standard approach to integrating LIs with reactiveData as described further down:
 ```js
 <dataFn.LearningItem type='create' liType='li-idea' meta={score: 0} autoInsert />
 ```
