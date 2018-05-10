@@ -46,6 +46,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ### Specs/definitions
 - [[Activity Package]]
+- [[Learning Items]]
 - [[socialStructure]]
 - [[activityData]]
 - [[ControlStructureT]]
