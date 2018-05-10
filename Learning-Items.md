@@ -1,4 +1,6 @@
-# Learning Item Types have the following properties:
+# liTypes 
+
+liTypes are the pieces of code that enable you to create, view, and edit different kinds of content, like text, images, spreadsheets, etc. They should provide the following properties:
 
 ```js
 export type learningItemT = {
@@ -17,8 +19,10 @@ Every liType must define either a Viewer or a ThumbViewer, and can define both. 
 
 If the liType has a Creator, this component will be used to create new LIs, otherwise the liType must supply a dataStructure. When creating a new item, a new LI will be created with the dataStructure, and opened in the Editor component, with the 'draft' set to true (to hide from dashboards etc). Once the user clicks Submit, the draft status is withdrawn, and the onCreate callback is called. This means that all edits that happen also during creation (before posting) are recorded, and can also lead to a large amount of unfinished LIs left floating around. 
 
+Which liTypes are available is defined in `imports/LearningItems/learningItemTypes`.
+
 # Learning Items
-Learning Items have a an id, an li-type, and a payload which is opaque to the system, but understood by the corresponding liType code. They also have a set of metadata that are automatically attached upon creation, including:
+Learning Items are the specific pieces of content authored or displayed with liTypes. They are data objects that have a an `id`, an `li-type`, and a `payload` which is opaque to the system, but understood by the corresponding liType code. They also have a set of metadata that are automatically attached upon creation, including:
 
 ```js
 createdAt: Date,
@@ -33,16 +37,16 @@ Currently these metadata are not available to the liType code or the activity ru
 They are stored in the `li` collection in ShareDB.
 
 # Creating Learning Items
-ActivityRunners have access to the `dataFn.LearningItem` component. They can display it either requesting a specific li-type, or letting the user choose, and they can choose to receive a callback with the new liID, or to automatically insert an object into the reactive data. 
+ActivityRunners have access to the `dataFn.LearningItem` component. They can display it either requesting a specific li-type, or letting the user choose, and they can choose to receive a callback with the new li-ID, or to automatically insert an object into the reactive data. 
 
 This shows a plus-button, which displays a list of available liTypes when clicked:
 ```js
-<dataFn.LearningItem type='create' onCreate={liID => ...} />
+<dataFn.LearningItem type='create' onCreate={id => ...} />
 ```
 
 This directly shows either the Creator component of the liType specified, or creates a new LI in draft mode, and opens the Editor component of the liType:
 ```js
-<dataFn.LearningItem type='create' liType='li-idea' onCreate={liID => ...} />
+<dataFn.LearningItem type='create' liType='li-idea' onCreate={id => ...} />
 ```
 
 This asks the engine to automatically insert one or more (Creator components can return multiple LIs, for example when dragging and dropping multiple files) into the ActivityRunner's reactive data, as a standard object with the metadata specified:
@@ -82,7 +86,7 @@ The render function will be called with the props listed above, and the content 
 Not all Learning Items support editing, and you should not try to call edit on an LI that does not support it. For Learning Items that do support it, you can supply `type='edit'`, and the LI will be change to let the user synchronously modify it. There is no built-in support for completing editing, so you should supply a way for the user to signal that they are done, and then switch back to 'view'. Since all editing is synchronous, there is no need to "save" (there is also no way to abandon or undo editing).
 
 # Learning Items and activityData / operators
-There is no change to how activities' activityData works, and activities can continue without worrying at all about Learning Items, or include LIs, and store their references anyway it wants in the reactiveData. Note that reactiveData is scoped to a single instance, whereas a given liID is global, so if an operator sends the same liID to two different groups, the result of one of them deleting the li, would only mean removing the reference to it from that instance's reactiveData, however any editing of the LI would be seen by all the different instances that are displaying that LI. (On can of course ask an operator to make a copy of an LI, rather than forwarding its reference).
+There is no change to how activities' activityData works, and activities can continue without worrying at all about Learning Items, or include LIs, and store their references anyway it wants in the reactiveData. Note that reactiveData is scoped to a single instance, whereas a given li-ID is global, so if an operator sends the same li-ID to two different groups, the result of one of them deleting the li, would only mean removing the reference to it from that instance's reactiveData, however any editing of the LI would be seen by all the different instances that are displaying that LI. (On can of course ask an operator to make a copy of an LI, rather than forwarding its reference).
 
 Even though activities can manage their reactiveData any way they want, we suggest following a standard approach which will make interoperability easier: an object mapping IDs to objects that contain a reference to the li, as well as any activity-specific meta data. For `ac-brainstorm` for example, this looks like so:
 
