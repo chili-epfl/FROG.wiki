@@ -20,3 +20,12 @@ If the liType has a Creator, this component will be used to create new LIs, othe
 # Learning Items
 Learning Items have a an id, an li-type, and a payload which is opaque to the system, but understood by the corresponding liType code. They also have a set of metadata that are automatically attached upon creation, including:
 
+```js
+createdAt: Date,
+createdByUser: string // (userid),
+activityId: string,
+sessionId: string,
+groupingKey?: string, // (these two only if p2)
+groupingValue?: string
+```
+
