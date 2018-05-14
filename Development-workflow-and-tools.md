@@ -78,3 +78,6 @@ We use `nps` and `./package-scripts.js` for what would typically be scripts in `
 *Local commands (works in all the packages, not frog/frog)*
 - build: builds package
 - watch: begins watching single package
+
+*In the browser(
+- Install and use React Dev Tools ([video](https://www.youtube.com/watch?v=DQjMiKEwl_E&feature=youtu.be))
