@@ -63,21 +63,25 @@ For continuous integration, we use a Dockerfile. To maximize caching, this is a 
 
 Meteor automatically handles ES6 transpilation for `./frog`, but for all other packages, this needs to be done explicitly. All packages are built after checkout using `./initial_setup.sh`. If you are developing a package, you can run `npm start watch` in that specific directory, but it's easier to run `npm start watchAll` from any directory, which will watch and rebuild all packages in the background. 
 
-We use `nps` and `./package-scripts.js` for what would typically be scripts in `package.json` in the root directory, to run these, type `npm start <script>`, instead of `npm run`. Relevant scripts are:
+We use `nps` and `./package-scripts.js` for what would typically be scripts in `package.json` in the root directory, to run these, type `npm start <script>`, instead of `npm run`. Type `npm start help` for a list of the commands:
 
-*Global commands (work anywhere):*
-- eslintTest: runs Eslint, does not fix anything
-- fix: runs Eslint, but fixes some issues, including Prettier formatting
-- flowTest: runs Flow
-- jest: runs Jest
-- jestWatch: runs Jest in watch mode
-- test: runs all tests (eslintTest, flowTest, jest), this is run in CI
-- watchAll: begins watching and rebuilding all files with Babel
-- buildAll: builds all files a single time (this is automatically done on initial_setup)
 
-*Local commands (works in all the packages, not frog/frog)*
-- build: builds package
-- watch: begins watching single package
+       FROG scripts:
+
+    watch - watch and rebuild all files outside of frog/frog
+    test - run all tests
+    eslint - run ESLint
+    eslint.fix - run ESLint --fix, will format with Prettier
+    flow - run Flow
+    flow.quiet - run Flow --quiet
+    jest - run Jest
+    jest.watch - run Jest in watch mode
+    setup - run initial setup
+    setup.clean - clean all files (will delete files not added to Git) and run setup
+    server - run server (can be run from any directory)
+    build - build current directory
+    build.all - build all directories
+
 
 *In the browser*
 - Install and use React Dev Tools ([video](https://www.youtube.com/watch?v=DQjMiKEwl_E&feature=youtu.be))
