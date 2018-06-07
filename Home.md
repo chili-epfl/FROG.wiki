@@ -4,6 +4,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ### Videos
 #### Experimental
+- [External operators and semantic understanding (9:31)](https://www.youtube.com/watch?v=jI8A4Mu_qrQ)
 - Learning Items 
    - [First PR ready for implementation (8:28)](https://www.youtube.com/watch?v=Zt6mkEW0XbM)
    - [First Prototype (5:00)](https://www.youtube.com/watch?v=5cSc4v9Y2P4)
