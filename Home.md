@@ -4,6 +4,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 
 ### Videos
 #### Experimental
+- [Hypothesis, RSS feeds, drag and drop (4:43)](https://youtu.be/SIJ25Or_zjo)
 - [External operators and semantic understanding (9:31)](https://www.youtube.com/watch?v=jI8A4Mu_qrQ)
 - Learning Items 
    - [First PR ready for implementation (8:28)](https://www.youtube.com/watch?v=Zt6mkEW0XbM)
