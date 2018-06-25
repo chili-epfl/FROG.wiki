@@ -1,9 +1,9 @@
-This page describes how the video conferencing in FROG works and how the video chat activity works.
+This page describes how the video conferencing (VideoChat activity) in FROG works.
 Before getting into the activity, it is necessary to explain WebRTC which is used to create real-time video conferencing applications.
 
 ## WebRTC
 
-WebRTC is still pretty new technology and its idea is that two users can communicate peer-to-peer (p2p) and exchange media streams (video/audio) and even arbitrary data. Best way to learn this technology is to implement mini web applications that will be just that. Here is a list of very useful resources for learning WebRTC:
+WebRTC is new technology and its idea is that two users can communicate peer-to-peer (p2p) and exchange media streams (video/audio) and even arbitrary data. Best way to learn this technology is to implement mini web applications that will be just that. Here is a list of very useful resources for learning WebRTC:
 - [High Performance Browser Networking - WebRTC](https://hpbn.co/webrtc/)
 - [Getting Started with WebRTC](https://www.html5rocks.com/en/tutorials/webrtc/basics/)
 - [WebRTC Hacks - blogs](https://webrtchacks.com/)
