@@ -14,7 +14,7 @@ To avoid this, 2 modifications are in order:
 
 Simply increment the field `configVersion` in `ac/ac-xyz/src/index.js` or `op/op-xyz/src/index.js` 
 
-# implement an upgrade function:
+## Implement an upgrade function:
 
 The file `ac/ac-xyz/src/index.js` or `op/op-xyz/src/index.js` export by default a field called `upgradeFunctions` that contains the various functions used for the conversion of configuration formats.
-- if the field is not specified in the `export default`
+1/ If the field is not specified in the `export default`
