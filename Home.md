@@ -64,6 +64,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Flow of social structure]]
 - [[Headless activity API]]
 - [[Dashboards]]
+- [[Versioning-Activities-Operators]]
 
 ### Meteor tips
 - [[Running two local servers in development]]
