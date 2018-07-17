@@ -16,6 +16,7 @@ Simply increment the field `configVersion` in `ac/ac-xyz/src/index.js` or `op/op
 
 ## Implement an upgrade function:
 
-The file `ac/ac-xyz/src/index.js` or `op/op-xyz/src/index.js` export by default a field called `upgradeFunctions` that contains the various functions used for the conversion of configuration formats.
+The file `ac/ac-xyz/src/index.js` or `op/op-xyz/src/index.js` export as default a field called `upgradeFunctions` that contains the various functions used for the conversion of configuration formats.
 
-1/ If the field is not specified in the `export default`
+1. If the field is not specified in the `export default`, create a new file `'.upgradeFunctions.js` that is imported by `src`, if it already exists, just write the function in this file.
+2. `src/upgradeFunctions` export as default an object containing the conversion functions. this object has its type defined in `frog-utils/src/types` as `upgradeFunctions?: { [version: string]: (Object) => Object }`. Its attribute called 'x' let is a function that takes as input the configuration as the object `data` that has the format 'x-1' and return the configuration in the format 'x'.
