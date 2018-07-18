@@ -65,7 +65,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Headless activity API]]
 - [[Dashboards]]
 - [[Versioning configurations of Activities and Operators]]
-- [[Versioning-Graphs]]
+- [[Versioning Graphs]]
 
 ### Meteor tips
 - [[Running two local servers in development]]
