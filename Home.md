@@ -62,7 +62,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Type checking]]
 - [[Type definitions]]
 - [[Flow of social structure]]
-- [[Headless activity API]]
+- [[Headless (embedded) activity API]]
 - [[Dashboards]]
 - [[Versioning Activities and Operators]]
 - [[Versioning Graphs]]
