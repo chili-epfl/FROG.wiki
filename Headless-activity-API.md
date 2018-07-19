@@ -32,7 +32,7 @@ Settings:
 When an activity is chosen, a config message is issued, which is described in the next section.
 
 ## Starting with an activity type
-If you already know which activity type which should be configured, either as a result of using the embedded activity chooser, or querying the API and displaying a native selection menu, you can request the configuration for that specific activity with `<FROGURL>/api/config/<AC-NAME>`.
+If you already know which activity type should be configured, either as a result of using the embedded activity chooser, or querying the API and displaying a native selection menu, you can request the configuration for that specific activity with `<FROGURL>/api/config/<AC-NAME>`.
 
 The currently selected config, as well as whether it is valid or not, is constantly sent to the parent app. It is the parent apps responsibility to store this information - no state is retained by FROG. An activity should never be launched if the config was not marked as valid.
 
