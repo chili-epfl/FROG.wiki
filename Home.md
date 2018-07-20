@@ -6,8 +6,8 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [Pierre Dillenbourg's Keynote at EdMedia (from ~15:00 he talks about Orchestration Graphs) (35:14)](https://www.youtube.com/watch?v=vaIxFyd8noc)
 - FROG talk at Virtuelle Hochschule Symposium 2018 in Lübeck, with live demo.
   - [Full talk with demo (includes both of the videos below) (35.26)](https://www.youtube.com/watch?v=MalYZwvlfM8)
-  - [Full demo (includes video below) (9.47)](https://www.youtube.com/watch?v=ZjZj30SAkZg)
-  - [Only live-part of demo (4.47)](https://www.youtube.com/watch?v=VMJVgh7dnZM)
+  - [FROG preview and authoring system (9.47)](https://www.youtube.com/watch?v=ZjZj30SAkZg)
+  - [Live script with an external helper (4.47)](https://www.youtube.com/watch?v=VMJVgh7dnZM)
   - [Slides](https://www.slideshare.net/StianHklev/frog-embeddable-tools-for-rich-collaborative-learning-lbeck)
 - [Hypothesis, RSS feeds, drag and drop (4:43)](https://youtu.be/SIJ25Or_zjo)
 - [External operators and semantic understanding (9:31)](https://www.youtube.com/watch?v=jI8A4Mu_qrQ)
