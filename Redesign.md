@@ -24,10 +24,6 @@ Here are some resources related to the redesign effort of the FROG interface:
 * [Move to Material Design in #900, March '18](https://github.com/chili-epfl/FROG/pull/900). 
   * using [MUI](https://material-ui-next.com/) library. 
   * Reasoning behind the move: It provides a set of guidelines and visual language which helps abstract a lot of minute design thinking + it provides consistency to the platform. Speed is one of our primary concerns, and this move will help developers/designers to quickly ideate and ship things.  
-
-- Design of Activities
-  * Link to [Sketch File](https://sketch.cloud/s/Gq4ZY) that houses all design thinking for current/new activities. 
-  * We are starting to implement the Learning Items as well, which might force a bit of a rethink for how activities look.
  
 - [Júlia Mockups](https://docs.google.com/presentation/d/176mIEQ3aPSth8jYS9hHzFw-ACntSGGmBiSu7juq0eVM/edit?usp=sharing)
 
@@ -44,3 +40,12 @@ Here are some resources related to the redesign effort of the FROG interface:
 * [Redesign V4: Design System Prototypes](https://docs.google.com/presentation/d/1WrDsaZRo3CaKM26BNIJqJKtZyZZUpwYMODoz1Dr2rs8/edit?usp=sharing)
   * Combining all the feedbacks received and best of both V1 and V2.
   * Link to [Sketch File](https://sketch.cloud/s/29WD5)
+
+
+### Misc
+
+- Design of Activities
+  * Link to [Sketch File](https://sketch.cloud/s/Gq4ZY) that houses all design thinking for current/new activities. 
+  * We are starting to implement the Learning Items as well, which might force a bit of a rethink for how activities look.
+
+- [Ideas for website's landing page](https://sketch.cloud/s/Eloax)
