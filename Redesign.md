@@ -1,3 +1,5 @@
+Here are some resources related to the redesign effort of the FROG interface:
+
 ### Overview + Notes: 
 
 - [Overview of FROG interface actions/elements, October '17](https://docs.google.com/document/d/1BRBtHLY7YryacHHphMRGNknD75CyhIrbZgCxDh8sRGc/edit) 
@@ -41,4 +43,4 @@
 
 * [Redesign V4: Design System Prototypes](https://docs.google.com/presentation/d/1WrDsaZRo3CaKM26BNIJqJKtZyZZUpwYMODoz1Dr2rs8/edit?usp=sharing)
   * Combining all the feedbacks received and best of both V1 and V2.
-
+  * Link to [Sketch File](https://sketch.cloud/s/29WD5)
