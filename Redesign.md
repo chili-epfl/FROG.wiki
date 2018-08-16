@@ -25,7 +25,7 @@ Here are some resources related to the redesign effort of the FROG interface:
   * using [MUI](https://material-ui-next.com/) library. 
   * Reasoning behind the move: It provides a set of guidelines and visual language which helps abstract a lot of minute design thinking + it provides consistency to the platform. Speed is one of our primary concerns, and this move will help developers/designers to quickly ideate and ship things.  
  
-- [Júlia Mockups](https://docs.google.com/presentation/d/176mIEQ3aPSth8jYS9hHzFw-ACntSGGmBiSu7juq0eVM/edit?usp=sharing)
+- [Júlia Mockups](https://docs.google.com/presentation/d/1Ol3u-zGuFZmwG53expxhQ9RshfW9KT01lsZJ-426NTc/edit?usp=sharing)
 
 * [Redesign V1: Session + Orchestration View Design proposal by Prastut, April '18](https://docs.google.com/presentation/d/1OrMigJ-IiFdWy7XQ3lQ0Lgfxx7IjrGSg475h50zPq9A/edit?usp=sharing). 
   * [Feedback](https://github.com/chili-epfl/FROG/issues/992#issuecomment-381511116). 
