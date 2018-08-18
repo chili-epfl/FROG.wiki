@@ -2,7 +2,7 @@ This page describes how the video conferencing (VideoChat activity) in FROG work
 Before getting into the activity, it is necessary to explain WebRTC which is used to create real-time video conferencing applications.
 
 Content
-- [WenRTC](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#webrtc)
+- [WebRTC](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#webrtc)
 - [TURN server](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#turn-server)
 - [Media server](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#media-server)
 - [Signalling server](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#signalling-server)
