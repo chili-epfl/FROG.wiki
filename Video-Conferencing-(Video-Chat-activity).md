@@ -1,6 +1,13 @@
 This page describes how the video conferencing (VideoChat activity) in FROG works.
 Before getting into the activity, it is necessary to explain WebRTC which is used to create real-time video conferencing applications.
 
+Content
+- [WenRTC](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#webrtc)
+- [TURN server](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#turn-server)
+- [Media server](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#media-server)
+- [Signalling server](https://github.com/chili-epfl/FROG/wiki/Video-Conferencing-(Video-Chat-activity)#signalling-server)
+
+
 ## WebRTC
 
 WebRTC is new technology and its idea is that two users can communicate via peer-to-peer (p2p) connection and exchange media streams (video/audio) and even arbitrary data (files, text messages, etc). The best way to learn this technology is to implement mini videochat web applications. Here is a list of useful resources for learning WebRTC:
@@ -25,7 +32,7 @@ For FROG, [coturn](https://github.com/coturn/coturn) TURN server is used. The do
 Note: when you deploy your TURN server, always check if it works by using [Trickle ICE test](https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/)
 
 
-## Media Server
+## Media server
 
 Media server is used to support video conferencing (many-to-many and one-to-many). In FROG, it is used in those two cases which we called group mode (many-to-many) and webinar mode (one-to-many). There are several options available when choosing the media server:
 - [Kurento](https://www.kurento.org/)
@@ -51,7 +58,7 @@ Signalling server is located on [frog-signalling-server](https://github.com/mluk
 Summary: signalling server connects to the KMS. Web clients (users/participants) are represented by UserSessions on the signalling server. For each UserSession, signalling server creates one WebRtcEndpoint that receives stream from participant, and creates N-1 WebRtcEndpoints that send streams from other participants to user. More details are on the Wiki pages in the repository.
 
 
-## The video chat activity
+## Video chat activity - intro
 
 [WIP]
 
