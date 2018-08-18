@@ -3,22 +3,22 @@ Before getting into the activity, it is necessary to explain WebRTC which is use
 
 ## WebRTC
 
-WebRTC is new technology and its idea is that two users can communicate peer-to-peer (p2p) and exchange media streams (video/audio) and even arbitrary data. Best way to learn this technology is to implement mini web applications that will be just that. Here is a list of very useful resources for learning WebRTC:
+WebRTC is new technology and its idea is that two users can communicate via peer-to-peer (p2p) connection and exchange media streams (video/audio) and even arbitrary data (files, text messages, etc). The best way to learn this technology is to implement mini videochat web applications. Here is a list of useful resources for learning WebRTC:
 - [High Performance Browser Networking - WebRTC](https://hpbn.co/webrtc/)
 - [Getting Started with WebRTC](https://www.html5rocks.com/en/tutorials/webrtc/basics/)
 - [WebRTC Hacks - blogs](https://webrtchacks.com/)
 - [Blog Geek - blogs](https://bloggeek.me)
 
-The first two links should cover all the basics for WebRTC and the second two contain blogs which can be quite useful and interesting.
+The first two links should cover all the basics for WebRTC and the second two contain blog posts which can be quite useful and interesting.
 
-Before reading further, you should know how RTCPeerConnection works, how getUserMedia works, how the exchange of Offer, Answer and ICE Candidates works.
+After going through these tutorials, you should know and understand how RTCPeerConnection works, how getUserMedia works, how the exchange of Offer, Answer and ICE Candidates works, etc.
 
-Note: while implementing WebRTC application, be careful when you add ICE candidates to RTCPeerConnection. ICE candidates must be added ONLY AFTER offer and answer are set as a description in the connection.
+Note: while implementing WebRTC application, be careful when you add ICE candidates to a RTCPeerConnection object. First you must set local and remote descriptions of the RTCPeerConnection and after that, you can add ICE candidates.
 
 
 ## TURN server
 
-If you wen through WebRTC basics, you know about STUN and TURN. STUN is used to retrieve peer's public IP address and TURN is used when peers cannot establish direct p2p connection and have to relay the data over additional server. 
+In the WebRTC basics, you should learn about STUN and TURN. STUN is used to retrieve peer's public IP address and TURN is used when peers cannot establish direct p2p connection and have to relay the data over additional server (TURN server). 
 
 For FROG, [coturn](https://github.com/coturn/coturn) TURN server is used. The documentation for this server is on the provided link, but there is also a lot of information on StackOverflow.
 
@@ -27,20 +27,29 @@ Note: when you deploy your TURN server, always check if it works by using [Trick
 
 ## Media Server
 
-Media server is used to support video conferencing (many-to-many and one-to-many). In FROG, it is used in those two cases which we called group mode and webinar mode. There are several options available when choosing the media server:
+Media server is used to support video conferencing (many-to-many and one-to-many). In FROG, it is used in those two cases which we called group mode (many-to-many) and webinar mode (one-to-many). There are several options available when choosing the media server:
 - [Kurento](https://www.kurento.org/)
 - [Janus](https://janus.conf.meetecho.com/docs/)
 - [Jitsi](https://jitsi.org/)
 
-For FROG we use Kurento as it seemed the best fit. It also allows creating modules for analysis on the media server and is simple to use. Janus also offers plugins, but it seems more complicated to use.
+For FROG we decided to use Kurento as it seemed as the best fit. 
 
-Kurento can easily be installed from terminal. After installation STUN and TURN server's must be added configuration. (all the instructions are on the official website)
+Kurento is simple to use and it also allows creation of modules for analysis on the media server. Janus also offers plugins (modules).
+
+Kurento can easily be installed from terminal. After installation, STUN and TURN servers must be added in the KMS configuration. (all the instructions are on the official website)
 
 Kurento Media Server (KMS) acts like a peer and the job of a signalling server is to connect each user with the media server. KMS has Media Elements and Media Pipelines. Media Pipelines can be considered as Rooms, and Media Elements are WebRTCEndpoints (there are many Media Elements, but WebRTCEndpoints are the most used ones in FROG).
 
-Example: There are 4 participants that want to have a conversations. It is necessary to create one Media Pipeline that acts as a Room. By using the pipeline object , we create 4 WebRTCEndpoints that act as a recv-only peers (only receive streams from the participants). We must use signalling server to connect the participants with these endpoints. Then for each participant, 3 WebRTCEndpoints are created that act as a send-only peers (they send stream from other 3 participants).
+Example: There are 4 participants that want to have a conversations. It is necessary to create one Media Pipeline that acts as a Room. By using the pipeline object, we create 4 WebRTCEndpoints that act as a recv-only peers (only receive streams from the participants). We must use signalling server to connect the participants with these endpoints. Then for each participant, 3 WebRTCEndpoints are created that act as a send-only peers (they send stream from other 3 participants). 
 
-Signalling server is the one that takes care of KMS (creating pipelines and elements). This is done by connecting to KMS with web socket and exchanging JSON messages. It is not necessary to do this manually because Kurento has a library called KurentoClient which has API that models the objects on KMS and abstracts the communication. KurentoClient exists for Java and JavaScript. Since FROG is written in JavaScript technologies, it was decided to have a signalling server also in JavaScript. Kurento provides most of its tutorials for Java. There are some JavaScript tutorials that show some ways of using the Kurento.
+Signalling server is the one that takes care of KMS (creating pipelines and elements). This is done by connecting to KMS with web socket and exchanging JSON messages. It is not necessary to do this manually because Kurento has a library called KurentoClient which has API that models the objects on KMS and abstracts the communication. KurentoClient exists for Java and JavaScript. Since FROG is written in JavaScript technologies, it was decided to have a signalling server also written in JavaScript. Kurento provides most of its tutorials for Java. There are some JavaScript tutorials that show some ways of using the Kurento.
+
+## Signalling server
+
+Signalling server is located on [frog-signalling-server](https://github.com/mluketin/frog-signalling-server). The Wiki pages in this repository explain how the signalling server works. 
+
+Summary: signalling server connects to the KMS. Web clients (users/participants) are represented by UserSessions on the signalling server. For each UserSession, signalling server creates one WebRtcEndpoint that receives stream from participant, and creates N-1 WebRtcEndpoints that send streams from other participants to user. More details are on the Wiki pages in the repository.
+
 
 ## The video chat activity
 
