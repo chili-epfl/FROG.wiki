@@ -47,13 +47,13 @@ Kurento can easily be installed from terminal. After installation, STUN and TURN
 
 Kurento Media Server (KMS) acts like a peer and the job of a signalling server is to connect each user with the media server. KMS has Media Elements and Media Pipelines. Media Pipelines can be considered as Rooms, and Media Elements are WebRTCEndpoints (there are many Media Elements, but WebRTCEndpoints are the most used ones in FROG).
 
-Example: There are 4 participants that want to have a conversations. It is necessary to create one Media Pipeline that acts as a Room. By using the pipeline object, we create 4 WebRTCEndpoints that act as a recv-only peers (only receive streams from the participants). We must use signalling server to connect the participants with these endpoints. Then for each participant, 3 WebRTCEndpoints are created that act as a send-only peers (they send stream from other 3 participants). 
+Example: There are 4 participants that want to have a conversation. It is necessary to create one Media Pipeline that acts as a Room. By using the pipeline object, we create 4 WebRTCEndpoints that act as a recv-only peers (only receive streams from the participants). We must use signalling server to connect the participants with these endpoints. Then for each participant, 3 WebRTCEndpoints are created that act as a send-only peers (they send stream from other 3 participants). 
 
 Signalling server is the one that takes care of KMS (creating pipelines and elements). This is done by connecting to KMS with web socket and exchanging JSON messages. It is not necessary to do this manually because Kurento has a library called KurentoClient which has API that models the objects on KMS and abstracts the communication. KurentoClient exists for Java and JavaScript. Since FROG is written in JavaScript technologies, it was decided to have a signalling server also written in JavaScript. Kurento provides most of its tutorials for Java. There are some JavaScript tutorials that show some ways of using the Kurento.
 
 ## Signalling server
 
-Signalling server is located on [frog-signalling-server](https://github.com/mluketin/frog-signalling-server). The Wiki pages in this repository explain how the signalling server works. 
+Signalling server is located on [frog-signalling-server](https://github.com/mluketin/frog-signalling-server). The Wiki pages in that repository explain how the signalling server works. 
 
 Summary: signalling server connects to the KMS. Web clients (users/participants) are represented by UserSessions on the signalling server. For each UserSession, signalling server creates one WebRtcEndpoint that receives stream from participant, and creates N-1 WebRtcEndpoints that send streams from other participants to user. More details are on the Wiki pages in the repository.
 
