@@ -79,11 +79,11 @@ Video chat activity enables users to talk to each other. The source code consist
 ## Video chat activity - analytics
 This directory consists of StreamAnalysis.js and components directory. Components directory contains classes that do some sort of analysis on a MediaStream. Idea is that ActivityRunner gives the MediaStream to the StreamAnalysis.js and StreamAnalaysis.js passes the MediaStream object to component classes from the components directory.
 
-StreamAnalysis imports all the classes from the components directory.It has a method called analyzeStream which takes MediaStream object and some options object. This method will be called from the ActivityRunner. When this method is called, StreamAnalysis will pass the arguments to classes in the components directory. 
+StreamAnalysis imports all the classes from the components directory. It has a method called analyzeStream which takes MediaStream object and some options object. This method will be called from the ActivityRunner. When this method is called, StreamAnalysis will pass the arguments to classes in the components directory. 
 
-There is also onVAD method. It is not used to create dashboard, but to provide callback to the ActivityRunner when a voice is detected on the media stream.
+There is also onVAD method. It is not used to create log messages for dashboard, but to provide callback to the ActivityRunner when a voice is detected on the media stream.
 
-Currently there are two components in the components directory. First one is VoiceActivityDetectionAnalysis.js which uses the hark library to detect voice. When user starts or stops speaking, log message will be created containing user's id, name and a boolean indicating whether users is speaking or not. The second component is VideoEmotionAnalysis.js which is made from the [official example](https://www.auduno.com/clmtrackr/examples/clm_emotiondetection.html) of the clmtrackr library. It did not work very well in the FROG.
+Currently there are two components in the components directory. First one is VoiceActivityDetectionAnalysis.js which uses the hark library to detect voice. When user starts or stops speaking, log message will be created containing user's id, name and a boolean indicating whether user is speaking or not. The second component is VideoEmotionAnalysis.js which is made from the [official example](https://www.auduno.com/clmtrackr/examples/clm_emotiondetection.html) of the clmtrackr library. It did not work very well in the FROG.
 
 All in all, creating some new analysis on the media stream does not require any knowledge of WebRTC. It is only necessary to create new analytics component which does the work, and import that component in StreamAnalysis (and call the component's analyze method from the StreamAnalysis' anaylzeStream method).
 
