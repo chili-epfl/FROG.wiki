@@ -88,11 +88,15 @@ Currently there are two components in the components directory. First one is Voi
 All in all, creating some new analysis on the media stream does not require any knowledge of WebRTC. It is only necessary to create new analytics component which does the work, and import that component in StreamAnalysis (and call the component's analyze method from the StreamAnalysis' anaylzeStream method).
 
 ## Video chat activity - Dashboard
-[WIP]
 
+Dashboard.js creates dashboard for the video chat activity by using the log messages from the analysis part. As said in analytics section, log message contains payload object with user's id, name and boolean. Other properties besides payload which are used in dashboard are instanceId, timestamp and userId.
 
+Dashboard uses bar chart to display how much time each user spent talking in a group.
 
+Dashboard has a state which is a map of groups. Each groups has id, starting time, participants and other properties required by the bar chart (tickValuees, tickFormat, data). Participant has id, index, name and array of time ranges (intervals). Each interval has start (when user started speaking) and end (when user stopped speaking, and if the end is null, user is still speaking) properties. 
 
+In the mergeLog method, we first create a new group in the state (when new log message arrives). If the log message is from new user, we create empty participant and add it to the group (this log message is from the activityDidMount message). Now we check the log's payload. If the speaking boolean of payload is true: first check/set the last interval's end property; then push a new time interval. If the payload's speaking boolean is false, set the last time interval's end property.
 
+In the prepareData method we set everything up for the bar chart. We have a state which is a map of groups and each group has participants with their time intervals. Tick values is set to the number of participants + 2. This will make graph look nice. For tick format, we use participants' names. Then we create data for each froup consisting of participants' index and time intervals.
 
-
+In the Viewer method we create a bar chart for each group.
