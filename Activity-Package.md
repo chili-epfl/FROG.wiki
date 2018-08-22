@@ -1,5 +1,5 @@
 ## Structure
-An activity package is an npm package which exports one or more activity types conforming to the ActivityPackageT specification. Each activity package carries with it its own metadata, configuration specification, activity runner, and possibly a dashboard. Activity packages should live in `./ac/`, and have an id and a directory name starting with `ac-`. 
+An activity package is an npm package which exports one or more activity types conforming to the ActivityPackageT specification. Each activity package carries with it its own metadata, configuration specification along with its version, its activity runner, and possibly a dashboard. Activity packages should live in `./ac/`, and have an id and a directory name starting with `ac-`. 
 
 ## Add package to FROG
 To make FROG aware of an activity package, it needs to be added to `./frog/package.json`, as well as to `./frog/imports/activityTypes.js`. This is done automatically by the `createPackage.js` script.
@@ -11,23 +11,41 @@ The type definition of an activity type is as follows.
 export type ActivityPackageT = {
   id: string,
   type: 'react-component',
+  configVersion: number,
+  upgradeFunctions?: { [version: string]: (Object) => Object },
   meta: {
     name: string,
+    shortName?: string,
     shortDesc: string,
     description: string,
-    exampleData: Array<any>
+    exampleData?: {
+      title: string,
+      config?: Object,
+      data?: any,
+      learningItems?: any,
+      type?: 'deeplink'
+    }[],
+    preview?: boolean
   },
   config: Object,
   configUI?: Object,
   dataStructure?: any,
   validateConfig?: validateConfigFnT[],
-  mergeFunction?: (dataUnitStructT, Object) => void,
-  ActivityRunner: ReactComponent<ActivityRunnerT>,
-  dashboard?: {
-    Viewer: ReactComponent<any>,
-    mergeLog: (data: any, dataFn: Object, log: any) => void,
-    initData: any
-  }
+  mergeFunction?: (dataUnitStructT, Object, any, ?Object) => void,
+  dashboards?: { [name: string]: DashboardT },
+  exportData?: (config: Object, product: activityDataT) => string,
+  formatProduct?: (
+    config: Object,
+    item: any,
+    instanceId: string,
+    username?: string
+  ) => any,
+  ConfigComponent?: React.ComponentType<{
+    configData: Object,
+    setConfigData: Object => void,
+    formContext: Object
+  }>,
+  LearningItems?: LearningItemT<*>[]
 };
 ```
 
@@ -37,6 +55,7 @@ This type definition should be explicitly imported into the `index.js` of an act
 export default ({
   id: 'ac-video',
   type: 'react-component',
+  configVersion: 1,
   meta,
   config,
   ActivityRunner,
@@ -134,3 +153,6 @@ const validateConfig = [
 ];
 ```
 
+### Changing the format of the config
+
+See [[Versioning Activities and Operators]]
