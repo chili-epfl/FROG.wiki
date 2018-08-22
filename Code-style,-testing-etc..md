@@ -20,7 +20,7 @@ We are very interested in maintaining code quality and stability in a fast-chang
 We use [ESLint](http://eslint.org/) to check for common mistakes or bad practices, such as declaring variables that are not used, etc. Many tedious errors are avoided through the use of prettier, and we have had to turn off many errors that we don't agree with. This is an ongoing process. `npm start eslint.fix` reformats the entire code base, and runs ESLint. This is recommended before submitting pull requests. `npm start eslint` only runs ESLint (without reformatting). We recommend using editor plugins that show you ESLint errors inline, while editing.
 
 ### Flow
-[Flow](https://flow.org/) is a static type-checker for Javascript. It is especially important to keep internal APIs and API users in sync, but has value almost everywhere. Due to the nature of the Javascript ecosystem, it is very difficult to aim for 100% coverage, but we are gradually expanding the use of Flow, and all new files should have Flow turned off as a general principle.
+[Flow](https://flow.org/) is a static type-checker for Javascript. It is especially important to keep internal APIs and API users in sync, but has value almost everywhere. Due to the nature of the Javascript ecosystem, it is very difficult to aim for 100% coverage, but we are gradually expanding the use of Flow, and all new files should have Flow turned on as a general principle.
 
 Flow only checks files with `// @flow` as the first line. The only required annotations are on exports, all other functions can be interpreted, however it can add to documentation and improve errors to add annotations to all functions. 
 
@@ -38,6 +38,3 @@ To make it easier to write tests, prefer pure functions that take data in, and r
 Currently testing files with import from Meteor packages and collections is very difficult (we need to create mocks). In many cases, you can extract the pure functionality to be tested into a separate file, which is then imported into the test file. 
 
 For React components, we can use snapshot testing (although verify that the snapshot is correct when checking it in the first time). 
-
-### Future work
-We need more work on integration testing of a running system, including ways of testing run-throughs of entire scripts. We are investigating [Nightmarejs](https://github.com/segmentio/nightmare) for headless browser simulation, and also writing some supports for Jest to enable it to run an entire script through activities, operators etc, testing that data is flowing correct at every step of the way. Help will be appreciated!
