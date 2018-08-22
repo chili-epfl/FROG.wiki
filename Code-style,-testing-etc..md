@@ -9,7 +9,7 @@ In general, we prefer
 ## Formatting
 We use [prettier](https://github.com/prettier/prettier) for all JS files, with the only special setting being `--single-quotes`. There are plugins for all major editors. 
 
-Running `npm start fix` from the root applies prettier formatting to all files, and runs ESlint on the whole project (we have excluded all ESLint errors related to formatting, other than checking that Prettier has been applied to the project). 
+Running `npm start eslint.fix` from the root applies prettier formatting to all files, and runs ESlint on the whole project (we have excluded all ESLint errors related to formatting, other than checking that Prettier has been applied to the project). 
 
 Note that prettier is a young project, and new versions still occasionally changes formatting. If you use an editor plugin, make sure that it either uses the prettier version in the repository, or that your global installation has the same version number. We will occasionally update the prettier version, and check it in with a diff of all files reformatted. 
 
