@@ -3,6 +3,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 # Research and introduction
 
 ### Videos
+- [Integrating WISE simulations in FROG (9:33)](https://www.youtube.com/watch?v=-zDLN0E87YM)
 - [Word selection activity (8:10)](https://www.youtube.com/watch?v=fYeSDlJabcA)
 - [Pierre Dillenbourg's Keynote at EdMedia (from ~15:00 he talks about Orchestration Graphs) (35:14)](https://www.youtube.com/watch?v=vaIxFyd8noc)
 - FROG talk at Virtuelle Hochschule Symposium 2018 in Lübeck, with live demo.
