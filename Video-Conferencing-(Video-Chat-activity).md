@@ -74,7 +74,33 @@ Video chat activity enables users to talk to each other. The source code consist
 - index - index file of the activity (just like in all activities)
 
 ## Video chat activity - ActivityRunner
-[WIP]
+
+Activity runner consists of few classes:
+- index
+- participant - represents a participant in the conversation - contains and manages RTCPeerConnection object
+- Header - not really a class - it is used to display title and information from activity's config
+- VideoLayout - renders the local and remote videos and buttons for managing the video elements
+- Video - represents HTML video
+- ParticipantsView - renders a list of participants and information about them (whether a participant is streaming or not, or if the participant has raised hand)
+
+Activity is used for conference calls. The apropriate state for the activity consists of:
+- local stream (representing user runing the activity)
+- remote streams (consisting of the remote participant's MediaStream object, participant's name and id)
+- participants - used by ParticipantsView
+
+When activity mounts we retreive information about local participant (name, id, etc. - this information is located in config) and create roomId (from activityId, sessionId and groupingValue). Now we create a WebSocket connection to the signalling server (URL is in the webrtc-config).
+
+When the connection is established, we request joining a room (with roomId we created before). The signalling server will create UserSession for local participant . Depending on the role of local participant, we send local stream to the media server. (NOTE: Safari has some issues - in order to receive video stream, safari user must allow media devices).
+
+When new participant joins a room, we get information about that user (name, id and role). Depending on that user's role, we request that user's media. We get the user's name and role only in the message indicating new (or existing) user. In all other messages, user's ID will be used. 
+
+Few important notes:
+- WebRTC API might have some changes in the future (so API used in this activity might be deprecated or absolete)
+- Only Firefox and Chrome are fully functioning 
+- Safari has some issues like the problem with allowing media devices to have a recv-only connection
+- Edge has some problems with ICE candidates 
+- In case of something not working, check if signalling server is working, if TURN server is working, if KMS is working
+
 
 ## Video chat activity - analytics
 This directory consists of StreamAnalysis.js and components directory. Components directory contains classes that do some sort of analysis on a MediaStream. Idea is that ActivityRunner gives the MediaStream to the StreamAnalysis.js and StreamAnalaysis.js passes the MediaStream object to component classes from the components directory.
