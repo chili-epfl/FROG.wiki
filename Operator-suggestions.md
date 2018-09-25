@@ -1,6 +1,6 @@
 Unfortunately, the FROG graph editor does not yet detect inappropriately linked activities or operators, and it can be difficult to discover exactly which combinations are possible. We have plans for improving this situation, but for now, here are some suggestions of things that should work.
 
-Note that two activities that are connected should not overlap in time, and that operators can only run a single time during a session. There is also something called Streaming, for example you should be able to stream between all LI-compatible activities (you find this in the advanced settings in the side panel). We are planning to unify linking and streaming in the near future. 
+Note that two activities that are connected should not overlap in time and that operators can only run a single time during a session. There is also something called Streaming, for example you should be able to stream between all LI-compatible activities (you find this in the advanced settings in the side panel). We are planning to unify linking and streaming in the near future. 
 
 We have a special activity called the Dashboard Activity, which can display the dashboard of any activity in the system. This does not require linking. 
 
