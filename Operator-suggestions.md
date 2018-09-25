@@ -25,7 +25,7 @@ If you go from a higher plane to a lower plane (p3 to p2/p1 or p2 to p1) you can
 # Control operators
 If you provide correct answers in the Quiz (or you use a H5P activity that contains a Quiz), you can use the Select activity based on past performance operator to send students to different activities based on their performance.
 
-You can use the Map social to control if you want to split students into specific named groups (such as Condition A and Condition B) and want each group to have different activities (useful for A/B testing for example)
+You can use the Map social to control if you want to split students into specific named groups (such as Condition A and Condition B) and want each group to have different activities (useful for A/B testing for example).
 
 # Advanced cases
 You can connect the CK-Board to the Distance from (x,y) coordinates operator, and then to the Argue social operator to create pairs where students items are the furthest apart.
