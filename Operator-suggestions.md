@@ -28,8 +28,6 @@ If you provide correct answers in the Quiz (or you use a H5P activity that conta
 You can use the Map social to control if you want to split students into specific named groups (such as Condition A and Condition B) and want each group to have different activities (useful for A/B testing for example).
 
 # Advanced cases
-You can connect the CK-Board to the Distance from (x,y) coordinates operator, and then to the Argue social operator to create pairs where students items are the furthest apart.
-
-If you provide weightings in the Quiz activity, you can connect it to the Argue social operator for the same effect as above.
+You can connect the CK-Board or the Quiz (if you have filled in Weightings) to the "Distance from (x,y) coordinates operator", and then to the "Argue" social operator to create pairs where students items are the furthest apart.
 
 The Proximity operator should only be used after a Proximity activity, which has to be placed on p3 (whole class). This activity let's students themselves create and join groups. The Proximity operator takes the output of the activity, and turns it into a social structure. 
