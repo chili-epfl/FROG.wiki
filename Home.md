@@ -1,8 +1,8 @@
 Welcome to the FROG wiki! These documents are works in progress, and might not reflect the exact state of the code right now.
 
 # Blog
-[FROG blog](https://froglearning.wordpress.com): FROG pedagogical scenarios, and technical and research updates
-[[Operator suggestions]]
+- [FROG blog](https://froglearning.wordpress.com): FROG pedagogical scenarios, and technical and research updates
+- [[Operator suggestions]]
 
 # Research and introduction
 
