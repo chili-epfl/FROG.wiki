@@ -16,7 +16,7 @@ Note that no new students can join the graph after the first p2 activity. (We wi
 # Product operators
 Currently, the following activityTypes support Learning Items: Single LI (will only take the first incoming LI), Brainstorm, CK-Board, Gallery, Chat. (Despite its name, this does not (yet) include the Learning Item Classifier).
 
-Twitter, RSS feed and Hypothes.is all get data from the Internet, and produce Learning Items (compatible with any activityTypes that support Learning Items). 
+Twitter, RSS feed and Hypothesis all get data from the Internet, and produce Learning Items (compatible with any activityTypes that support Learning Items). 
 
 You can link two LI-compatible activities on the same plane (and with the same groupingKey if it's a P2 activity) with a direct link, without any operator.
 
