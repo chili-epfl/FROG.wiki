@@ -26,9 +26,9 @@ If you want to embed the FROG activity chooser in an iFrame, you can use the URL
 The following data can be sent as POST payload:
 
 Settings:
-- `showValidator:` (boolean) show the validator circle (green for valid, red for invalid)
-- `showLibrary`: (boolean) show the activity library (pre-configured activities from the cloud)
-- `whiteList`: Array<string> only offer the activity types listed here (for example ['ac-chat', 'ac-brainstorm']
+- `showValidator (boolean)`: show the validator circle (green for valid, red for invalid)
+- `showLibrary (boolean)`: show the activity library (pre-configured activities from the cloud)
+- `whiteList Array<string>`: only offer the activity types listed here (for example ['ac-chat', 'ac-brainstorm']
 
 When an activity is chosen, a config message is issued, which is described in the next section.
 
