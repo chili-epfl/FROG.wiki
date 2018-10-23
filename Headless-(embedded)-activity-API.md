@@ -81,7 +81,7 @@ Here is another example, which both contains a `config` in progress, as well as 
 You can either allow `showValid`, which will show a visual indicator of errors, and allow the user to see the error messages when hovering over, or you should somehow indicate to the user when the config is faulty. You should never call an activity with a faulty config (one that has at least one `error`), this will normally lead to a crash.
 
 # Running an activity
-An activity is launched by a POST request to the  following URL: `<FROGURL>/api/activityType/<AC-NAME>.
+An activity is launched by a POST request to the  following URL: `<FROGURL>/api/activityType/<AC-NAME>`.
 
 The POST request should be formatted as a form (application/x-www-form-urlencoded), for example using the `react-post` library. The following fields are supported:
 
@@ -152,7 +152,7 @@ Dashboards are unique to activities identified by clientId and activityId, but s
 
 To display the dashboards for an activity, use the following URL:
 
-`<FROGURL>/api/dashboard/<AC-NAME>.
+`<FROGURL>/api/dashboard/<AC-NAME>`.
 
 POST parameters: 
 
