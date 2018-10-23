@@ -147,5 +147,17 @@ Therefore, the dataTransformed can be useful, it looks like this:
 }
 ```
 
+# Dashboard
+Dashboards are unique to activities identified by clientId and activityId, but span all the user/instances.
+
+To display the dashboards for an activity, use the following URL:
+
+`<FROGURL>/api/dashboard/<AC-NAME>.
+
+POST parameters: 
+
+- `clientId:` API user
+- `activityId:` optional, important if you have multiple activities of the same type, which should not share data/config
+
 # Reference implementation
 In `frogapi-test`, there is a demo application using create-react-app, which has no dependencies on FROG libraries. This implements both showing pre-configured FROG activities in an iFrame, and capturing log messages/activity state, but also configuring activities within the app. 
