@@ -3,6 +3,8 @@ The idea of headless activities is to expose individual FROG activities to other
 # API introduction
 Currently there is no support for API keys or secrets, and no usage limitations etc. This will be introduced later. All APIs use POST requests, with payload formatted as `application/x-www-form-urlencoded` (the result of filling out an invisible form, and submitting it). This is similar to how LTI requests are made, in the future it would be interesting to explore if LTI extensions could cover the use cases below.
 
+All the URLs, other than api/activityTypes (which returns JSON) should be loaded in an iFrame with a POST request. This can be done in pure javascript, otherwise there are libraries such as [react-post](https://github.com/jisaacks/react-post) which exports PostIFrame. See also the implementation in the `frogapi-test` (described at the bottom).
+
 # List of activity types
 `<FROGURL>/api/activityTypes` generates a JSON list of activity types installed, and some metadata (description etc). This can be used to generate a menu of activity types. Example:
 
