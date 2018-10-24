@@ -28,6 +28,7 @@ The following data can be sent as POST payload:
 Settings:
 - `showValidator (boolean)`: show the validator circle (green for valid, red for invalid)
 - `showLibrary (boolean)`: show the activity library (pre-configured activities from the cloud)
+- `showDelete (boolean)`: shows a delete button when configuring a specific activity, which throws away the config, and goes back to the activity chooser
 - `whiteList Array<string>`: only offer the activity types listed here (for example ['ac-chat', 'ac-brainstorm']
 
 When an activity is chosen, a config message is issued, which is described in the next section.
@@ -40,11 +41,13 @@ The currently selected config, as well as whether it is valid or not, is constan
 The following data can be sent as the POST payload:
 
 Data:
-- `config`: An existing config object to initialize the form with 
+- `config (object)`: An existing config object to initialize the form with 
 
 Settings:
-- `showValidator:` show the validator circle (green for valid, red for invalid)
-- `showLibrary`: show the activity library (pre-configured activities from the cloud)
+- `showValidator (boolean)`: show the validator circle (green for valid, red for invalid)
+- `showDelete (boolean)`: shows a delete button when configuring a specific activity, which throws away the config, and goes back to the activity chooser
+- `whiteList Array<string>`: only offer the activity types listed here (for example ['ac-chat', 'ac-brainstorm'] 
+- `showLibrary (boolean)`: show the activity library (pre-configured activities from the cloud) (if going back to the activity chooser)
 
 Initially when the config loads (including from the activityChooser above), and at every change in the config, a new message is issues, which looks like this:
 
