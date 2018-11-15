@@ -163,6 +163,7 @@ POST parameters:
 
 - `clientId:` API user
 - `activityId:` optional, important if you have multiple activities of the same type, which should not share data/config
+- `config`: Required for some dashboards, such as ac-quiz Counts
 
 # Reference implementation
 In `frogapi-test`, there is a demo application using create-react-app, which has no dependencies on FROG libraries. This implements both showing pre-configured FROG activities in an iFrame, and capturing log messages/activity state, but also configuring activities within the app. 
