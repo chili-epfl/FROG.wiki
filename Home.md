@@ -25,9 +25,9 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [Embedding H5P activities in FROG (4:45)](https://www.youtube.com/watch?v=Gk5iiXqh7Tg) 
 - [Prototype of FROG stand-alone activities with streaming analytics (22:03)](https://www.youtube.com/watch?v=SrBVhU-sH8k) 
 
-#### Up-to-date
+#### More or less up-to-date
 - [Installation and initial setup (3:21)](https://www.youtube.com/watch?v=QutJR7W5ib8)
-- [Preview functionality (10:49)](https://www.youtube.com/watch?v=HQDD8-T4ilU)
+- [Preview functionality (14:00)](https://www.youtube.com/watch?v=v87mTrkxKVQ)
 - [How to use the graph editor and teacher orchestration view (17:25)](https://www.youtube.com/watch?v=GOsFwaKBFvs)
 
 #### Old
