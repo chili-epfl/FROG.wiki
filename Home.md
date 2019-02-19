@@ -71,6 +71,7 @@ Welcome to the FROG wiki! These documents are works in progress, and might not r
 - [[Dashboards]]
 - [[Versioning Activities and Operators]]
 - [[Versioning Graphs]]
+- [[Settings.json]] for deployment
 
 ### Meteor tips
 - [[Running two local servers in development]]
